@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maison en 3D</title>
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1719);--ink:light-dark(#241a1c,#f5eeee);--mut:light-dark(#66575a,#b9a9ac);--acc:light-dark(#7a1c31,#e9a0ae);--on:light-dark(#fff,#2a0d14);--line:light-dark(#dfd6d7,#43363a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+body.v3{overflow:hidden;background:#c3d3e2}body:not(.v3) .d3{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+canvas{position:fixed;left:0;top:52px;width:100%;display:block;touch-action:none;outline-offset:-3px}
+#bar{position:fixed;z-index:5;inset:0 0 auto;height:52px;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:4px;padding:0 8px}#bar b{padding:0 10px;font-weight:650;white-space:nowrap}#bar a{color:var(--ink);text-decoration:none;min-height:44px;display:flex;align-items:center;padding:0 12px;border-radius:5px;white-space:nowrap}#bar a[aria-current]{background:var(--acc);color:var(--on)}#bar a:focus-visible,main a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(max-width:560px){#bar b{display:none}#bar a{flex:1;justify-content:center;padding:0 6px}}
+header{position:fixed;left:12px;top:64px;background:var(--bg);padding:8px 12px;border-radius:6px;max-width:min(330px,calc(100% - 24px))}
+header p{margin:0;font-size:14px;color:var(--mut)}
+#lb{position:fixed;inset:52px 0 0;pointer-events:none;overflow:hidden}
+#lb b{position:absolute;left:0;top:0;background:var(--bg);color:var(--ink);font-weight:600;font-size:13px;line-height:1.2;padding:4px 7px;border-radius:4px;white-space:nowrap;text-align:center}
+#lb b span{display:block;font-weight:400;color:var(--mut)}
+footer{position:fixed;left:0;right:0;bottom:0;background:var(--bg);padding:8px 0 10px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:0 12px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav+nav{margin-top:6px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:5px;flex:none;cursor:pointer;touch-action:manipulation}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}button:focus-visible,canvas:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#mv{position:fixed;right:12px;bottom:128px;display:grid;gap:6px}#mv button{width:56px;height:56px;padding:0;background:var(--bg)}#mv svg{width:24px;display:block;margin:auto;pointer-events:none}
+[hidden]{display:none!important}
+#wait{position:fixed;inset:0;display:grid;place-content:center;gap:10px;background:#c3d3e2;color:#241a1c;text-align:center}#wait i{display:block;width:220px;height:6px;background:#9fb4c8}#wait i u{display:block;height:100%;width:0;background:#7a1c31}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;600;650&display=swap">
+</head><body>
+<div id="bar"><b>Maison en 3D</b><a href="#visite">Visite 3D</a><a href="#plans">Plans</a></div>
+<canvas class="d3" id="c" tabindex="0" aria-label="Maquette 3D de la maison"></canvas><div class="d3" id="lb"></div>
+<header class="d3"><p id="tip"></p></header>
+<div class="d3" id="mv" hidden><button id="fw" aria-label="Avancer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 20V5M5 11l7-7 7 7"/></svg></button><button id="bk" aria-label="Reculer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 4v15M5 13l7 7 7-7"/></svg></button></div>
+<footer class="d3"><nav id="vues" aria-label="Vues d'ensemble"></nav><nav id="pieces" aria-label="Entrer dans une pièce"></nav></footer>
+<div class="d3" id="wait"><span id="wt">Chargement de la maison</span><i><u id="wb"></u></i></div>
+
+
+<main id="plans" hidden>
+<style>
+main{padding-top:52px}main section{max-width:1240px;margin:0 auto;padding:36px 16px 8px}main h1{font-size:clamp(32px,6vw,50px);line-height:1.05;margin:0;font-weight:650;text-wrap:balance}main h2{font-size:25px;line-height:1.15;margin:0 0 6px;font-weight:650}main p{max-width:68ch;margin:0 0 12px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:start;padding:9px 8px 9px 0;border-bottom:1px solid var(--line);vertical-align:top;font-weight:400}thead th{font-weight:650}tbody th{color:var(--mut)}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+<style>
+.tete{background:#dfe5ea;color:#1b1b1d}.tete>div{max-width:1240px;margin:0 auto;padding:32px 16px 22px}.tete p{margin:12px 0 0;font-size:17px}.cle{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:15px}.cle span{display:flex;gap:8px;align-items:center}.cle i{width:26px;height:10px;display:block}
+.saut{display:flex;gap:6px;overflow-x:auto;padding:12px 16px;max-width:1240px;margin:0 auto;scrollbar-width:none}.saut a{flex:none;color:var(--ink);border:1px solid var(--line);border-radius:5px;min-height:44px;padding:0 13px;display:flex;align-items:center;text-decoration:none}
+figure{margin:0 auto;max-width:1240px;padding:22px 16px;display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:16px 28px;border-top:1px solid var(--line)}figcaption p{color:var(--mut)}figure .scroll{overflow-x:auto;background:#fff}figure img{display:block;width:100%;height:auto;margin:0 auto;cursor:zoom-in}figure img.z{min-width:calc(var(--z)*1.6);max-width:none!important;cursor:zoom-out}
+@media(max-width:800px){figure{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="tete"><div><h1>Plans, façades et coupe</h1><p>Le contour est mesuré sur le cadastre. L'intérieur est déduit de photos : à vérifier au mètre avant tout devis. Touche un dessin pour l'agrandir.</p>
+<div class="cle"><span><i style="background:#1b1b1d"></i>Mesuré, à 20-50 cm près</span><span><i style="background:#8b8f94"></i>Déduit des photos</span><span><i style="background:#7a1c31"></i>Position supposée</span></div></div></div>
+<nav class="saut" aria-label="Aller à un dessin"><a data-p="rdc" href="#plans">Rez-de-chaussée</a><a data-p="etage" href="#plans">Étage</a><a data-p="combles" href="#plans">Combles</a><a data-p="coupe" href="#plans">Coupe</a><a data-p="rue" href="#plans">Façade rue</a><a data-p="jardin" href="#plans">Façade jardin</a><a data-p="masse" href="#plans">Plan de masse</a><a data-p="surf" href="#plans">Surfaces</a></nav>
+<figure id="plan-rdc"><figcaption><h2>Rez-de-chaussée</h2><p>On entre directement dans le séjour. L'annexe de la cuisine est collée à droite, la terrasse occupe les 2,5 m restants. Le WC et l'accès à la cave ne sont sur aucune photo.</p><button data-v="1">Voir ce niveau en 3D</button></figcaption><div class="scroll"><img src="plans/rdc.svg" alt="Rez-de-chaussée, dessin coté" style="--z:560px;max-width:760px" loading="lazy"></div></figure>
+<figure id="plan-etage"><figcaption><h2>1er étage</h2><p>Trois chambres et une salle de bains autour d'un palier compact. L'escalier reste supposé.</p><button data-v="2">Voir ce niveau en 3D</button></figcaption><div class="scroll"><img src="plans/etage.svg" alt="1er étage, dessin coté" style="--z:560px;max-width:760px" loading="lazy"></div></figure>
+<figure id="plan-combles"><figcaption><h2>Combles</h2><p>Un seul volume. Côté rue, deux poteaux portent les noues habillées de bois. Ils gêneront un cloisonnement.</p><button data-v="3">Voir ce niveau en 3D</button></figcaption><div class="scroll"><img src="plans/combles.svg" alt="Combles, dessin coté" style="--z:560px;max-width:760px" loading="lazy"></div></figure>
+<figure id="plan-coupe"><figcaption><h2>Coupe A-A</h2><p>Coupe dans la longueur, par le salon et la terrasse. Toutes les hauteurs sont estimées sur la photo de façade.</p></figcaption><div class="scroll"><img src="plans/coupe.svg" alt="Coupe A-A, dessin coté" style="--z:760px;max-width:960px" loading="lazy"></div></figure>
+<figure id="plan-rue"><figcaption><h2>Façade sur rue</h2><p>Orientée sud-est.</p><button data-v="0">Voir en 3D</button></figcaption><div class="scroll"><img src="plans/rue.svg" alt="Façade sur rue, dessin coté" style="--z:480px;max-width:640px" loading="lazy"></div></figure>
+<figure id="plan-jardin"><figcaption><h2>Façade sur jardin</h2><p>Orientée nord-ouest : la terrasse a peu de soleil.</p></figcaption><div class="scroll"><img src="plans/jardin.svg" alt="Façade sur jardin, dessin coté" style="--z:480px;max-width:640px" loading="lazy"></div></figure>
+<figure id="plan-masse"><figcaption><h2>Plan de masse</h2><p>Parcelle de 264 m². Le jardin s'élargit derrière la maison voisine.</p></figcaption><div class="scroll"><img src="plans/masse.svg" alt="Plan de masse, dessin coté" style="--z:480px;max-width:600px" loading="lazy"></div></figure>
+<section id="plan-surf" style="padding-bottom:48px"><h2>Surfaces du plan</h2><table><tbody><tr><th scope="row">Séjour</th><td>37,4 m²</td></tr><tr><th scope="row">Cuisine</th><td>12,2 m²</td></tr><tr><th scope="row">Garage</th><td>15,5 m²</td></tr><tr><th scope="row">Chambre bleue</th><td>17,7 m²</td></tr><tr><th scope="row">Chambre violette</th><td>14,6 m²</td></tr><tr><th scope="row">Chambre jardin</th><td>14,4 m²</td></tr><tr><th scope="row">Salle de bains</th><td>6,0 m²</td></tr><tr><th scope="row">Grenier, au sol</th><td>60,4 m²</td></tr></tbody></table><p style="margin-top:18px"><a style="color:var(--acc)" href="plans/plans-A3.pdf">Télécharger les planches A3 au 1:100 (PDF)</a></p></section></main>
+
+<script>
+{const $=i=>document.getElementById(i),V=['visite','plans'];
+let old='';const route=()=>{let h=location.hash.slice(1);if(!V.includes(h))h='visite';if(h===old)return;old=h;document.body.classList.toggle('v3',h==='visite');for(const m of ['plans'])$(m).hidden=m!==h;document.querySelectorAll('#bar a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0);self.dispatchEvent(new Event('vue3d'))};
+addEventListener('hashchange',route);route();
+document.querySelector('.saut').addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();$('plan-'+a.dataset.p).scrollIntoView()}});
+$('plans').addEventListener('click',e=>{const g=e.target.closest('figure img');if(g){const r=g.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height,w=g.parentNode;g.classList.toggle('z');const n=g.getBoundingClientRect();w.scrollLeft=fx*n.width-w.clientWidth/2;scrollBy(0,n.top+fy*n.height-e.clientY);return}const b=e.target.closest('[data-v]');if(b){self.vueVoulue=+b.dataset.v;location.hash='visite';self.dispatchEvent(new Event('vue3d'))}})}
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js"}}</script>
+<script type="module">
+const $=i=>document.getElementById(i),fail=t=>{$('wt').textContent=t};
+let T;try{T=await import('three')}catch(e){fail("La bibliothèque 3D n'a pas pu se charger. Rechargez la page.");throw e}
+const P=Math.PI,cv=$('c');let R;
+try{R=new T.WebGLRenderer({canvas:cv,antialias:true})}catch(e){fail("Ce navigateur n'affiche pas la 3D.");throw e}
+R.toneMapping=T.AgXToneMapping;R.setPixelRatio(Math.min(devicePixelRatio,2));
+const sc=new T.Scene();sc.background=new T.Color('#c3d3e2');const cam=new T.PerspectiveCamera(50,1,.04,150);
+const D=await(await fetch('maison.json')).json(),G={},tx={},ld=new T.TextureLoader();
+const names=[...new Set(D.parts.flatMap(p=>[D.mats[p.m].t,p.l]).filter(Boolean))];let nd=0;
+await Promise.all(names.map(async n=>{const t=await ld.loadAsync('tex/'+n+'.jpg');t.colorSpace=T.SRGBColorSpace;
+  if(/^L.$/.test(n)){t.channel=1;t.generateMipmaps=false;t.minFilter=T.LinearFilter}else{t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8}
+  tx[n]=t;$('wb').style.width=100*++nd/names.length+'%'}));
+const pick=[];
+for(const p of D.parts){const m=D.mats[p.m],g=new T.BufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute(p.p.map(v=>v/1000),3));g.setAttribute('uv',new T.Float32BufferAttribute(p.u.map(v=>v/1000),2));
+  if(p.l)g.setAttribute('uv1',new T.Float32BufferAttribute(p.v.map(v=>v/20480),2));
+  const q={color:m.c||'#fff'};if(m.t)q.map=tx[m.t];if(p.l&&p.m!=='mitoyen'){q.lightMap=tx[p.l];q.lightMapIntensity=4*P}
+  if(p.g[0]==='G')Object.assign(q,{transparent:true,opacity:.13,side:T.DoubleSide,depthWrite:false});if(p.g[0]==='K')q.toneMapped=false;
+  const o=new T.Mesh(g,new T.MeshBasicMaterial(q));(G[p.g]??=new T.Group()).add(o);if(p.g[0]!=='G')pick.push(o)}
+for(const k in G)sc.add(G[k]);
+const v3=(x,y,z)=>new T.Vector3(x,z,-y);
+// vues : groupes cachés, cible, distance, azimut, hauteur, exposition
+const V=[['Extérieur','',[4,5,4.4],27,-20,15,1.5],['Rez-de-chaussée','C0 A R1 C1 R2 C2 E1 E2 T N G1 G2 G3 K1 K2',[4.1,6.8,.4],22,-12,60,1.6],['Étage','C1 R2 C2 E2 T N G2 G3 K0 K2',[4,5,3.2],17.5,-12,60,1.6],['Combles','C2 T N G3 K0 K1',[4,5.2,6],19,-158,54,1.6]];
+const PC=[['Salon',0,4.3,.7,2.2,6,1.69],['Salle à manger',0,3.6,5.9,2.6,9.8,1.69],['Coin bar',0,1.8,9.3,6.5,8.8,1.75],['Cuisine',0,4.4,10.75,6.7,13.5,1.56],['Terrasse',0,2.7,14.4,2.9,10,1.56],['Jardin',0,8,25,4.6,10,1.56],
+['Palier',1,4.35,4.85,6.6,6.4,1.62],['Chambre bleue',1,1.2,5.2,2.8,.3,1.75],['Chambre violette',1,4.35,4.1,6.3,.3,1.62],['Chambre jardin',1,4.3,6,2.3,9.8,1.62],['Salle de bains',1,5.2,8.25,7.4,8.75,1.88],['Grenier, jardin',2,3.4,.7,3.9,9,1.62],['Grenier, rue',2,3.2,8.4,3.7,.3,1.62]];
+const LB=[null,[['Séjour','38 m²',2.7,3],['Garage','15,5 m²',6.2,3.1],['Escalier, WC','place supposée',6.2,6.9],['Cuisine','11,8 m²',5.4,11.9],['Terrasse','9 m²',2.6,12.2],['Jardin','160 m² env.',8.5,21]],
+[['Chambre bleue','17,7 m²',2.3,3],['Chambre violette','14,6 m²',5.8,2.4],['Chambre jardin','14,4 m²',2.9,7.8],['Bains','6 m² env.',6.1,8.8],['Palier','supposé',5.2,5.3]],[['Grenier','60 m² au sol',2.6,7],['Escalier','supposé',6.1,6.9]]];
+const z0=[0,...D.lvl];let mode='orbit',cur=0,lvl=0,hid=new Set,yaw=0,pit=0,az,el,dist,tg=new T.Vector3,pos={x:0,y:0},goal=null,labs=[],dirty=2;
+const key={},inWalk=(x,y,l=lvl)=>{let c=false;for(const r of D.walk[l])for(let i=0,j=r.length-1;i<r.length;j=i++){const[a,b]=r[i],[d,e]=r[j];if((b>y)!==(e>y)&&x<(d-a)*(y-b)/(e-b)+a)c=!c}return c};
+const show=h=>{hid=new Set(h.split(' '));for(const k in G)G[k].visible=!hid.has(k)};
+const press=()=>{for(const[n,o]of[['vues','orbit'],['pieces','walk']])[...$(n).children].forEach((b,i)=>{const y=mode===o&&i===cur;b.setAttribute('aria-pressed',y);if(y){const n=b.parentNode;n.scrollLeft=b.offsetLeft-n.clientWidth/2+b.offsetWidth/2}})};
+function vue(i){mode='orbit';cur=i;const v=V[i];show(v[1]+(i?'':' K0 K1 K2'));tg.copy(v3(...v[2]));fit=Math.max(1,.95/cam.aspect);dist=v[3]*fit;az=v[4]*P/180;el=v[5]*P/180;R.toneMappingExposure=v[6];lvl=Math.max(0,i-1);
+  $('mv').hidden=true;$('tip').textContent=i?'Touchez le sol pour entrer dans la pièce.':'Glissez pour tourner, pincez pour zoomer.';
+  $('lb').innerHTML='';labs=(LB[i]||[]).map(l=>{const b=document.createElement('b'),s=document.createElement('span');b.textContent=l[0];s.textContent=l[1];b.append(s);$('lb').append(b);return[b,v3(l[2],l[3],D.lvl[lvl]+.1)]});press();dirty=2}
+let fit=1;
+function piece(i,at){const p=PC[i];mode='walk';cur=i;lvl=p?p[1]:lvl;show('K0 K1 K2');labs=[];$('lb').innerHTML='';goal=null;
+  if(p){pos={x:p[2],y:p[3]};yaw=Math.atan2(p[4]-p[2],p[5]-p[3])}else pos=at;pit={Cuisine:-.24,'Salle de bains':-.35,Palier:-.2}[p?.[0]]??-.06;$('mv').hidden=false;$('tip').textContent='Glissez pour regarder, touchez le sol pour avancer.';press();dirty=2}
+V.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v[0];b.onclick=()=>vue(i);$('vues').append(b)});
+PC.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v[0];b.onclick=()=>piece(i);$('pieces').append(b)});
+let vh=1,vw=1;const on=()=>document.body.classList.contains('v3');
+function size(){if(!on())return;const b=document.querySelector('footer').offsetHeight;vw=innerWidth;vh=Math.max(120,innerHeight-b-52);R.setSize(vw,vh);cam.aspect=vw/vh;$('mv').style.bottom=b+12+'px';const n=Math.max(1,.95/cam.aspect);if(mode==='orbit'&&dist)dist*=n/fit;fit=n;dirty=2}
+addEventListener('resize',size);
+const pt=new Map;let moved=0,pinch=0;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.clientX,e.clientY]);if(pt.size===1)moved=0;else moved=99;pinch=0});
+cv.addEventListener('pointermove',e=>{const a=pt.get(e.pointerId);if(!a)return;const dx=e.clientX-a[0],dy=e.clientY-a[1];pt.set(e.pointerId,[e.clientX,e.clientY]);moved+=Math.abs(dx)+Math.abs(dy);
+  if(pt.size===2){const[p,q]=[...pt.values()],d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(mode==='orbit'){if(pinch)zoom(pinch/d);pan(dx/2,dy/2)}pinch=d}
+  else if(mode==='orbit'){if(e.buttons===2||e.shiftKey)pan(dx,dy);else{az-=dx*.006;el=Math.min(1.5,Math.max(.04,el+dy*.005))}}
+  else{yaw-=dx*.0045;pit=Math.min(1.2,Math.max(-1.2,pit+dy*.0045))}dirty=2});
+const up=e=>{if(pt.delete(e.pointerId)&&e.type==='pointerup'&&moved<9&&!pt.size)tap(e);pinch=0};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('contextmenu',e=>e.preventDefault());
+const zoom=k=>{dist=Math.min(60,Math.max(4,dist*k));dirty=2};
+function pan(dx,dy){const k=dist*.0011,r=new T.Vector3().setFromMatrixColumn(cam.matrix,0),u=new T.Vector3().setFromMatrixColumn(cam.matrix,1);tg.addScaledVector(r,-dx*k).addScaledVector(u,dy*k)}
+cv.addEventListener('wheel',e=>{e.preventDefault();if(mode==='orbit')zoom(Math.exp(e.deltaY*.001))},{passive:false});
+const rc=new T.Raycaster;
+function tap(e){rc.setFromCamera(new T.Vector2(e.clientX/vw*2-1,1-(e.clientY-52)/vh*2),cam);
+  const h=rc.intersectObjects(pick.filter(o=>o.parent.visible))[0];if(!h)return;let x=h.point.x,y=-h.point.z;const low=Math.abs(h.point.y-D.lvl[lvl])<.2;
+  if(mode==='orbit'){if(!cur||!low)return;if(!inWalk(x,y)){const n=near(x,y,.8);if(!n)return;[x,y]=n}yaw=az;piece(-1,{x,y});return}
+  if(low){if(!inWalk(x,y)){const n=near(x,y,.7);if(n)[x,y]=n}goal=[x,y]}dirty=2}
+function near(x,y,m){for(let r=.1;r<=m;r+=.1)for(let a=0;a<16;a++){const p=x+r*Math.cos(a*P/8),q=y+r*Math.sin(a*P/8);if(inWalk(p,q))return[p,q]}}
+function go(dx,dy){let ok=false;if(inWalk(pos.x+dx,pos.y+dy)){pos.x+=dx;pos.y+=dy;ok=true}else if(inWalk(pos.x+dx,pos.y)){pos.x+=dx;ok=Math.abs(dx)>.002}else if(inWalk(pos.x,pos.y+dy)){pos.y+=dy;ok=Math.abs(dy)>.002}return ok}
+const K={ArrowUp:'f',KeyW:'f',ArrowDown:'b',KeyS:'b',ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r'};
+addEventListener('keydown',e=>{const k=on()&&K[e.code];if(k&&!(document.activeElement?.tagName==='BUTTON'&&'lr'.includes(k)&&mode!=='walk')){key[k]=1;goal=null;e.preventDefault()}});addEventListener('keyup',e=>{delete key[K[e.code]]});addEventListener('blur',()=>{for(const k in key)delete key[k]});
+for(const[i,k]of[['fw','f'],['bk','b']]){const b=$(i);b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);key[k]=1;goal=null};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>{delete key[k]};b.oncontextmenu=e=>e.preventDefault()}
+let last=0;const f=new T.Vector3;
+function step(dt){const mv=(key.f||0)-(key.b||0),rt=(key.r||0)-(key.l||0);
+  if(mode==='orbit'){if(rt||mv){az+=rt*dt*1.2;el=Math.min(1.5,Math.max(.04,el+mv*dt));dirty=2}
+    cam.fov=42;cam.position.set(tg.x+dist*Math.cos(el)*Math.sin(az),tg.y+dist*Math.sin(el),tg.z+dist*Math.cos(el)*Math.cos(az));cam.lookAt(tg)}
+  else{if(rt){yaw+=rt*dt*1.6;dirty=2}
+    if(mv){const s=mv*dt*2;for(let i=0;i<4;i++)go(Math.sin(yaw)*s/4,Math.cos(yaw)*s/4);dirty=2}
+    else if(goal){const dx=goal[0]-pos.x,dy=goal[1]-pos.y,d=Math.hypot(dx,dy),s=Math.min(d,dt*2.6);if(d<.03)goal=null;else{let ok;for(let i=0;i<4;i++)ok=go(dx/d*s/4,dy/d*s/4);if(!ok)goal=null}dirty=2}
+    const out=lvl===0&&(pos.y>10.1&&pos.x<3.8||pos.y>14.1);R.toneMappingExposure+=((out?1.5:PC[cur]?.[6]||1.7)-R.toneMappingExposure)*Math.min(1,dt*5);
+    cam.fov=2*Math.atan(Math.tan(P*.21)/Math.min(1.6,Math.max(.72,cam.aspect)))*180/P;cam.fov=Math.min(82,cam.fov);
+    const y=D.lvl[lvl]+1.6;cam.position.set(pos.x,y,-pos.y);f.set(pos.x+Math.sin(yaw)*Math.cos(pit),y+Math.sin(pit),-pos.y-Math.cos(yaw)*Math.cos(pit));cam.lookAt(f)}
+  cam.updateProjectionMatrix();cam.updateMatrixWorld()}
+function draw(){R.render(sc,cam);const w=vw,h=vh;for(const[b,p]of labs){f.copy(p).project(cam);b.style.transform=`translate(${(f.x+1)/2*w}px,${(1-f.y)/2*h}px) translate(-50%,-50%)`}}
+function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(on()){step(dt);if(dirty>0){draw();dirty--}}if(!stop)requestAnimationFrame(loop)}
+let stop=false;const revoir=()=>{if(!on())return;size();if(self.vueVoulue!=null){vue(self.vueVoulue);self.vueVoulue=null}dirty=2};size();vue(0);addEventListener('vue3d',revoir);revoir();$('wait').remove();requestAnimationFrame(loop);
+self.__t={vue,piece,shot(){stop=true;for(let i=0;i<30;i++)step(.05);draw()},inWalk,PC,D,go,pos:()=>pos};
+</script></body></html>
