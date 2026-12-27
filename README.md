@@ -1,4 +1,8 @@
-# Maison de Bergues
+# Maisons de Bergues et de Gravelines
+
+Le sélecteur en haut de page passe d'une maison à l'autre en gardant le même onglet. Bergues est à la racine, Gravelines dans `gravelines/`.
+
+## Bergues
 
 Maquette 3D (actuel, projet, V2, V3), photos, plans et carte d'une maison de ville.
 
@@ -11,3 +15,7 @@ Maquette 3D (actuel, projet, V2, V3), photos, plans et carte d'une maison de vil
 En local : `python3 -m http.server`, puis http://localhost:8000
 
 Contour mesuré sur le cadastre, à 20-50 cm près. Cloisons et hauteurs estimées d'après des photos.
+
+## Gravelines
+
+Même structure dans `gravelines/`, avec deux modèles (`maison.json` actuel, `meuble.json` meublé). `photos/01.jpg` à `12.jpg` : photos de l'annonce ; `vue-*.jpg` : mêmes vues dans la maquette. Géométrie déduite des photos, sans cadastre : écart possible de 50 cm ou plus. Carte : données © les contributeurs OpenStreetMap (ODbL).
