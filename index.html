@@ -27,7 +27,7 @@ button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:va
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;600;650&display=swap">
 </head><body>
-<div id="bar"><b>Maison en 3D</b><a href="#visite">Visite 3D</a><a href="#plans">Plans</a></div>
+<div id="bar"><b>5 rue Anglaise</b><a href="#visite">Visite 3D</a><a href="#photos">Photos</a><a href="#plans">Plans</a><a href="#carte">Carte</a></div>
 <canvas class="d3" id="c" tabindex="0" aria-label="Maquette 3D de la maison"></canvas><div class="d3" id="lb"></div>
 <header class="d3"><p id="tip"></p></header>
 <div class="d3" id="mv" hidden><button id="fw" aria-label="Avancer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 20V5M5 11l7-7 7 7"/></svg></button><button id="bk" aria-label="Reculer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 4v15M5 13l7 7 7-7"/></svg></button></div>
@@ -35,6 +35,15 @@ button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:va
 <div class="d3" id="wait"><span id="wt">Chargement de la maison</span><i><u id="wb"></u></i></div>
 
 
+<main id="photos" hidden>
+<style>
+.tri{display:flex;gap:6px;margin:6px 0 4px;flex-wrap:wrap}
+.g{padding:22px 0 6px}.g h3{font-size:20px;margin:0}.g>p{margin:2px 0 12px;color:var(--mut)}.g ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,215px),1fr));gap:14px 10px}.g li button{all:unset;cursor:pointer;display:block;width:100%}.g li button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}.g img{width:100%;height:auto;aspect-ratio:4/3!important;object-fit:cover;display:block;background:var(--line)}.g li span{display:block;font-size:14px;line-height:1.3;padding-top:5px}.g li i{font-style:normal;color:var(--mut)}
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#141012;color:#fff}dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}dialog img{width:100%;height:100%;object-fit:contain}#vb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px}@media(max-width:560px){#vb p{flex-basis:100%!important}}#vb p{flex:1 1 200px;margin:0;font-size:15px;line-height:1.3}#vb button{color:#fff;border-color:#6d5a60}
+</style>
+<section style="padding-bottom:48px"><h1>La maison en 31 photos</h1><p style="margin-top:12px">Photos des annonces du notaire, de Laforêt et d'Orpi. Touche une photo pour l'agrandir.</p><div class="tri"><button id="t1" aria-pressed="true">Par pièce</button><button id="t0" aria-pressed="false">Par source</button></div><div id="gal"></div></section>
+<dialog id="vis" aria-label="Photo agrandie"><img id="vi" alt=""><div id="vb"><p id="vt"></p><button id="vp">Précédente</button><button id="vn">Suivante</button><button id="vx">Fermer</button></div></dialog>
+</main>
 <main id="plans" hidden>
 <style>
 main{padding-top:52px}main section{max-width:1240px;margin:0 auto;padding:36px 16px 8px}main h1{font-size:clamp(32px,6vw,50px);line-height:1.05;margin:0;font-weight:650;text-wrap:balance}main h2{font-size:25px;line-height:1.15;margin:0 0 6px;font-weight:650}main p{max-width:68ch;margin:0 0 12px}
@@ -58,10 +67,34 @@ figure{margin:0 auto;max-width:1240px;padding:22px 16px;display:grid;grid-templa
 <figure id="plan-jardin"><figcaption><h2>Façade sur jardin</h2><p>Orientée nord-ouest : la terrasse a peu de soleil.</p></figcaption><div class="scroll"><img src="plans/jardin.svg" alt="Façade sur jardin, dessin coté" style="--z:480px;max-width:640px" loading="lazy"></div></figure>
 <figure id="plan-masse"><figcaption><h2>Plan de masse</h2><p>Parcelle de 264 m². Le jardin s'élargit derrière la maison voisine.</p></figcaption><div class="scroll"><img src="plans/masse.svg" alt="Plan de masse, dessin coté" style="--z:480px;max-width:600px" loading="lazy"></div></figure>
 <section id="plan-surf" style="padding-bottom:48px"><h2>Surfaces du plan</h2><table><tbody><tr><th scope="row">Séjour</th><td>37,4 m²</td></tr><tr><th scope="row">Cuisine</th><td>12,2 m²</td></tr><tr><th scope="row">Garage</th><td>15,5 m²</td></tr><tr><th scope="row">Chambre bleue</th><td>17,7 m²</td></tr><tr><th scope="row">Chambre violette</th><td>14,6 m²</td></tr><tr><th scope="row">Chambre jardin</th><td>14,4 m²</td></tr><tr><th scope="row">Salle de bains</th><td>6,0 m²</td></tr><tr><th scope="row">Grenier, au sol</th><td>60,4 m²</td></tr></tbody></table><p style="margin-top:18px"><a style="color:var(--acc)" href="plans/plans-A3.pdf">Télécharger les planches A3 au 1:100 (PDF)</a></p></section></main>
+<main id="carte" hidden>
+<style>
+#map{position:relative;max-width:1240px;margin:0 auto}#map img{display:block;width:100%;height:auto;min-height:340px;object-fit:cover}#map iframe{display:block;border:0;width:100%;height:min(66vh,620px)}#map i{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-26px 0 0 -13px;background:#7a1c31;border:3px solid #fff;border-radius:50% 50% 50% 0;rotate:-45deg;box-shadow:0 1px 5px #0008}
+.lien{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 22px}.lien a{color:var(--ink);border:1px solid var(--line);border-radius:5px;min-height:44px;padding:0 14px;display:flex;align-items:center;text-decoration:none}
+</style>
+<section style="padding-bottom:18px"><h1>5 rue Anglaise, dans le centre de Bergues</h1></section>
+<div id="map"><img src="photos/carte.png" alt="Plan du centre de Bergues, la maison est au milieu"><i></i></div>
+<section style="padding-top:16px;padding-bottom:48px"><p id="src">Fond de carte : Plan IGN. Adresse localisée par la Base Adresse Nationale.</p>
+<div class="lien"><a href="https://www.google.com/maps/search/?api=1&query=5+rue+Anglaise+59380+Bergues">Ouvrir dans Google Maps</a><a href="https://www.openstreetmap.org/?mlat=50.970058&mlon=2.431792#map=18/50.970058/2.431792">Ouvrir dans OpenStreetMap</a></div>
+<h2>Autour de la maison</h2><p>Distances à vol d'oiseau, mesurées sur la carte. Compte un peu plus à pied.</p>
+<table><tbody><tr><th scope="row">École primaire Sainte-Thérèse</th><td>environ 200 m</td></tr><tr><th scope="row">Mairie</th><td>environ 220 m</td></tr><tr><th scope="row">Collège Saint-Winoc</th><td>environ 350 m</td></tr><tr><th scope="row">École maternelle Charles Perrault</th><td>environ 380 m</td></tr><tr><th scope="row">Place de la Gare</th><td>environ 450 m</td></tr></tbody></table></section>
+</main>
+
 
 <script>
-{const $=i=>document.getElementById(i),V=['visite','plans'];
-let old='';const route=()=>{let h=location.hash.slice(1);if(!V.includes(h))h='visite';if(h===old)return;old=h;document.body.classList.toggle('v3',h==='visite');for(const m of ['plans'])$(m).hidden=m!==h;document.querySelectorAll('#bar a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0);self.dispatchEvent(new Event('vue3d'))};
+{const $=i=>document.getElementById(i),V=['visite','photos','plans','carte'],NM={n:'Notaire',l:'Laforêt',o:'Orpi'},PH=[["n01","Cuisine","Cuisine, vue vers la fenêtre du jardin",886,663],["n02","Séjour","Salon côté rue : porte d'entrée et vitrine",886,663],["n03","Séjour","Salle à manger et passage vers la cuisine",886,663],["n04","Extérieur","Jardin vu de la maison : mur en brique rouge au fond, poules à droite",886,663],["n05","Chambres","Chambre violette, côté rue",886,663],["n06","Chambres","Chambre jardin",886,663],["n07","Salle de bains","Deux vasques, porte et baignoire",886,663],["n08","Grenier","Côté rue : deux noues habillées de bois, sur poteaux",886,663],["l01","Séjour","Salon, cheminée et arc en brique",1265,948],["l02","Séjour","Salle à manger, côté jardin",1265,948],["l03","Séjour","Coin bar en brique",1265,948],["l04","Cuisine","Cuisine et îlot",1265,948],["l05","Chambres","Chambre violette, côté rue",711,949],["l06","Salle de bains","Baignoire, WC et vasques",711,949],["l07","Grenier","Côté jardin : conduit, poutre et local fermé",1265,948],["l08","Extérieur","Terrasse sous la pergola",1265,948],["l09","Extérieur","Arrière de la maison, depuis le fond du jardin",711,949],["l10","Extérieur","Jardin, vers le fond",1038,779],["o01","Extérieur","Arrière de la maison et abri",1038,651],["o02","Extérieur","Arrière de la maison et murs de droite",1038,650],["o03","Extérieur","Jardin et unité de la pompe à chaleur",1038,650],["o04","Extérieur","Terrasse sous la pergola",1038,649],["o05","Séjour","Salon, cheminée et arc en brique",1038,649],["o06","Séjour","Du côté jardin vers la rue",1038,648],["o07","Séjour","Coin bar, porte en chêne et arc",1038,648],["o08","Cuisine","Cuisine et îlot",1038,648],["o09","Grenier","Côté jardin : lucarne et local fermé",1038,648],["o10","Chambres","Chambre violette, côté rue",1038,648],["o11","Chambres","Chambre bleue, côté rue",1038,649],["o12","Chambres","Chambre jardin",1038,648],["o13","Salle de bains","Deux vasques, porte et baignoire",1038,648]];
+let cur=[],k=0;const gal=$('gal');
+const draw=m=>{const G=m?[...new Set(PH.map(p=>p[1]))].map(r=>[r,'',PH.filter(p=>p[1]===r)]):[['Notaire','','n'],['Laforêt','','l'],['Orpi','','o']].map(([t,s,c])=>[t,s,PH.filter(p=>p[0][0]===c)]);
+gal.innerHTML=G.map(([t,s,P])=>`<div class="g"><h3>${t} (${P.length})</h3><p>${s}</p><ul>${P.map(p=>`<li><button data-i="${p[0]}"><img src="photos/${p[0]}.jpg" width="${p[3]}" height="${p[4]}" loading="lazy" alt=""><span>${p[2]}${m?` <i>${NM[p[0][0]]}</i>`:''}</span></button></li>`).join('')}</ul></div>`).join('');cur=G.flatMap(g=>g[2]);$('t0').setAttribute('aria-pressed',!m);$('t1').setAttribute('aria-pressed',m)};
+$('t0').onclick=()=>draw(false);$('t1').onclick=()=>draw(true);draw(true);
+const show=i=>{k=(i+cur.length)%cur.length;const p=cur[k];$('vi').src='photos/'+p[0]+'.jpg';$('vi').alt=p[2];$('vt').textContent=p[2]+', '+NM[p[0][0]]+' ('+(k+1)+'/'+cur.length+')'};
+gal.addEventListener('click',e=>{const b=e.target.closest('button');if(b){show(cur.findIndex(p=>p[0]===b.dataset.i));$('vis').showModal()}});
+$('vp').onclick=()=>show(k-1);$('vn').onclick=()=>show(k+1);$('vx').onclick=()=>$('vis').close();
+let x0=0;$('vi').addEventListener('pointerdown',e=>{x0=e.clientX});$('vi').addEventListener('pointerup',e=>{const d=e.clientX-x0;if(Math.abs(d)>40)show(k+(d<0?1:-1))});$('vi').draggable=false;$('vi').style.touchAction='pan-y';
+$('vis').addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(k+1);if(e.key==='ArrowLeft')show(k-1)});
+// carte interactive hors de claude.ai, qui bloque les cadres externes
+let mp=0;const carte=()=>{if(mp++||!/github\.io$|^localhost$/.test(location.hostname))return;const f=document.createElement('iframe');f.src='https://www.google.com/maps?q=5+rue+Anglaise,+59380+Bergues&z=17&hl=fr&output=embed';f.title='Carte Google Maps du 5 rue Anglaise à Bergues';f.allowFullscreen=true;$('map').replaceChildren(f);$('src').textContent='Carte Google Maps, à déplacer et zoomer.'};
+let old='';const route=()=>{let h=location.hash.slice(1);if(!V.includes(h))h='visite';if(h===old)return;old=h;document.body.classList.toggle('v3',h==='visite');for(const m of ['photos','plans','carte'])$(m).hidden=m!==h;document.querySelectorAll('#bar a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(h==='carte')carte();scrollTo(0,0);self.dispatchEvent(new Event('vue3d'))};
 addEventListener('hashchange',route);route();
 document.querySelector('.saut').addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();$('plan-'+a.dataset.p).scrollIntoView()}});
 $('plans').addEventListener('click',e=>{const g=e.target.closest('figure img');if(g){const r=g.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height,w=g.parentNode;g.classList.toggle('z');const n=g.getBoundingClientRect();w.scrollLeft=fx*n.width-w.clientWidth/2;scrollBy(0,n.top+fy*n.height-e.clientY);return}const b=e.target.closest('[data-v]');if(b){self.vueVoulue=+b.dataset.v;location.hash='visite';self.dispatchEvent(new Event('vue3d'))}})}

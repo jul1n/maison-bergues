@@ -1,9 +1,10 @@
-# Maison en 3D
+# Maison de Bergues
 
-Maquette 3D d'une maison de ville, avec plans, façades et coupe.
+Maquette 3D, photos, plans et carte d'une maison de ville.
 
 - `index.html` : le site, sans compilation (three.js est chargé depuis jsDelivr)
 - `maison.json`, `tex/` : géométrie, textures et lumière précalculée
+- `photos/` : photos des annonces (notaire, Laforêt, Orpi) et fond de carte IGN
 - `plans/` : dessins SVG et planches A3 au 1:100
 
 En local : `python3 -m http.server`, puis http://localhost:8000
