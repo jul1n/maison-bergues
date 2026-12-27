@@ -26,8 +26,13 @@ button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:va
 #wait{position:fixed;inset:0;display:grid;place-content:center;gap:10px;background:#c3d3e2;color:#241a1c;text-align:center}#wait i{display:block;width:220px;height:6px;background:#9fb4c8}#wait i u{display:block;height:100%;width:0;background:#7a1c31}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;600;650&display=swap">
+<style>
+:root{--hb:52px}#bar{height:var(--hb)}canvas#c{top:var(--hb)}header.d3{top:calc(var(--hb) + 12px)}#lb{inset:var(--hb) 0 0}main{padding-top:var(--hb)!important}html{scroll-padding-top:calc(var(--hb) + 12px)}
+#lieu{padding:0;display:flex;align-items:center;gap:0;margin-right:10px;border:1px solid var(--line);border-radius:6px;overflow:hidden;flex:none}#bar #lieu a{min-height:36px;border-radius:0;padding:0 14px;font-weight:650;flex:1;justify-content:center}#bar #lieu a[aria-current]{background:var(--ink);color:var(--bg)}#onglets{display:flex;gap:4px}
+@media(max-width:700px){:root{--hb:100px}#bar{flex-direction:column;align-items:stretch;justify-content:center;gap:4px;padding:4px 8px}#lieu{margin:0}#bar #lieu a{min-height:40px}#onglets a{flex:1;justify-content:center;padding:0 6px}}
+</style>
 </head><body>
-<div id="bar"><b>5 rue Anglaise</b><a href="#visite">3D</a><a href="#photos">Photos</a><a href="#projet">Projet</a><a href="#plans">Plans</a><a href="#carte">Carte</a></div>
+<div id="bar"><nav id="lieu" aria-label="Choisir la maison"><a href="./" data-lieu aria-current=page>Bergues</a><a href="gravelines/" data-lieu>Gravelines</a><a href="wormhout/" data-lieu>Wormhout</a></nav><div id="onglets"><a href="#visite">3D</a><a href="#photos">Photos</a><a href="#projet">Projet</a><a href="#plans">Plans</a><a href="#carte">Carte</a></div></div>
 <canvas class="d3" id="c" tabindex="0" aria-label="Maquette 3D de la maison"></canvas><div class="d3" id="lb"></div>
 <header class="d3"><div id="etat" role="group" aria-label="Version de la maison"><button id="e0" aria-pressed="true">Actuel</button><button id="e1" aria-pressed="false">Projet</button><button id="e2" aria-pressed="false">V2</button><button id="e3" aria-pressed="false">V3</button><button id="e4" aria-pressed="false">V4</button></div><p id="tip"></p><p id="allege" hidden>Affichage allégé : l'accélération graphique de ce navigateur est coupée.</p></header>
 <div class="d3" id="mv" hidden><button id="fw" aria-label="Avancer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 20V5M5 11l7-7 7 7"/></svg></button><button id="bk" aria-label="Reculer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 4v15M5 13l7 7 7-7"/></svg></button></div>
@@ -136,7 +141,7 @@ let x0=0;$('vi').addEventListener('pointerdown',e=>{x0=e.clientX});$('vi').addEv
 $('vis').addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(k+1);if(e.key==='ArrowLeft')show(k-1)});
 // carte interactive hors de claude.ai, qui bloque les cadres externes
 let mp=0;const carte=()=>{if(mp++||!/github\.io$|^localhost$/.test(location.hostname))return;const f=document.createElement('iframe');f.src='https://www.google.com/maps?q=5+rue+Anglaise,+59380+Bergues&z=17&hl=fr&output=embed';f.title='Carte Google Maps du 5 rue Anglaise à Bergues';f.allowFullscreen=true;$('map').replaceChildren(f);$('src').textContent='Carte Google Maps, à déplacer et zoomer.'};
-let old='';const route=()=>{let h=location.hash.slice(1);if(!V.includes(h))h='visite';if(h===old)return;old=h;document.body.classList.toggle('v3',h==='visite');for(const m of ['photos','projet','plans','carte'])$(m).hidden=m!==h;document.querySelectorAll('#bar a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(h==='carte')carte();scrollTo(0,0);self.dispatchEvent(new Event('vue3d'))};
+let old='';const route=()=>{let h=location.hash.slice(1);if(!V.includes(h))h='visite';if(h===old)return;old=h;document.body.classList.toggle('v3',h==='visite');for(const m of ['photos','projet','plans','carte'])$(m).hidden=m!==h;document.querySelectorAll('[data-lieu]').forEach(a=>{a.href=a.getAttribute('href').split('#')[0]+'#'+h});document.querySelectorAll('#onglets a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(h==='carte')carte();scrollTo(0,0);self.dispatchEvent(new Event('vue3d'))};
 addEventListener('hashchange',route);route();
 document.querySelector('.saut').addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();$('plan-'+a.dataset.p).scrollIntoView()}});
 $('projet').addEventListener('click',e=>{const t=e.target,z=t.closest('[data-z]'),a=t.closest('[data-a]'),b=t.closest('[data-pj]'),c=t.closest('[data-p2]'),c3=t.closest('[data-p3]'),c4=t.closest('[data-p4]'),d=t.closest('[data-onglet]');
@@ -206,8 +211,8 @@ async function bascule(m){if(m===md)return;const o=mode,c=cur,l=lvl,p={...pos},y
 EB.forEach((k,i)=>$(k).onclick=()=>bascule(i));
 V.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v[0];b.onclick=()=>vue(i);$('vues').append(b)});
 puces();
-let vh=1,vw=1;const on=()=>document.body.classList.contains('v3');
-function size(){if(!on())return;const b=document.querySelector('footer').offsetHeight;vw=innerWidth;vh=Math.max(120,innerHeight-b-52);R.setSize(vw,vh);cam.aspect=vw/vh;$('mv').style.bottom=b+12+'px';const n=Math.max(1,.95/cam.aspect);if(mode==='orbit'&&dist)dist*=n/fit;fit=n;dirty=2}
+const HB=()=>$('bar').offsetHeight;let vh=1,vw=1;const on=()=>document.body.classList.contains('v3');
+function size(){if(!on())return;const b=document.querySelector('footer').offsetHeight;vw=innerWidth;vh=Math.max(120,innerHeight-b-HB());R.setSize(vw,vh);cam.aspect=vw/vh;$('mv').style.bottom=b+12+'px';const n=Math.max(1,.95/cam.aspect);if(mode==='orbit'&&dist)dist*=n/fit;fit=n;dirty=2}
 addEventListener('resize',size);
 const pt=new Map;let moved=0,pinch=0;
 cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.clientX,e.clientY]);if(pt.size===1)moved=0;else moved=99;pinch=0});
@@ -220,7 +225,7 @@ const zoom=k=>{dist=Math.min(60,Math.max(4,dist*k));dirty=2};
 function pan(dx,dy){const k=dist*.0011,r=new T.Vector3().setFromMatrixColumn(cam.matrix,0),u=new T.Vector3().setFromMatrixColumn(cam.matrix,1);tg.addScaledVector(r,-dx*k).addScaledVector(u,dy*k)}
 cv.addEventListener('wheel',e=>{e.preventDefault();if(mode==='orbit')zoom(Math.exp(e.deltaY*.001))},{passive:false});
 const rc=new T.Raycaster;
-function tap(e){rc.setFromCamera(new T.Vector2(e.clientX/vw*2-1,1-(e.clientY-52)/vh*2),cam);
+function tap(e){rc.setFromCamera(new T.Vector2(e.clientX/vw*2-1,1-(e.clientY-HB())/vh*2),cam);
   const h=rc.intersectObjects(pick.filter(o=>o.parent.visible))[0];if(!h)return;let x=h.point.x,y=-h.point.z;const low=Math.abs(h.point.y-D.lvl[lvl])<.2;
   if(mode==='orbit'){if(!cur||!low)return;if(!inWalk(x,y)){const n=near(x,y,.8);if(!n)return;[x,y]=n}yaw=az;piece(-1,{x,y});return}
   if(low){if(!inWalk(x,y)){const n=near(x,y,.7);if(n)[x,y]=n}goal=[x,y]}dirty=2}
