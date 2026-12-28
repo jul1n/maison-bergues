@@ -29,11 +29,11 @@ button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:va
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;600;650&display=swap">
 <style>
 :root{--hb:52px}#bar{height:var(--hb)}canvas#c{top:var(--hb)}header.d3{top:calc(var(--hb) + 12px)}#lb{inset:var(--hb) 0 0}main{padding-top:var(--hb)!important}html{scroll-padding-top:calc(var(--hb) + 12px)}
-#lieu{padding:0;display:flex;align-items:center;gap:0;margin-right:10px;border:1px solid var(--line);border-radius:6px;overflow:hidden;flex:none}#bar #lieu a{min-height:36px;border-radius:0;padding:0 14px;font-weight:650;flex:1;justify-content:center}#bar #lieu a[aria-current]{background:var(--ink);color:var(--bg)}#onglets{display:flex;gap:4px}
+#lieu{padding:0;display:flex;align-items:center;gap:0;margin-right:10px;border:1px solid var(--line);border-radius:6px;overflow:hidden;flex:none}#bar #lieu a{min-height:36px;border-radius:0;padding:0 14px;font-weight:650;flex:1 1 auto;justify-content:center}#bar #lieu a[aria-current]{background:var(--ink);color:var(--bg)}#onglets{display:flex;gap:4px}
 @media(max-width:700px){:root{--hb:100px}#bar{flex-direction:column;align-items:stretch;justify-content:center;gap:4px;padding:4px 8px}#lieu{margin:0}#bar #lieu a{min-height:40px}#onglets a{flex:1;justify-content:center;padding:0 6px}}
 </style>
 </head><body>
-<div id="bar"><nav id="lieu" aria-label="Choisir la maison"><a href="../" data-lieu>Bergues</a><a href="../gravelines/" data-lieu>Gravelines</a><a href="./" data-lieu aria-current=page>Wormhout</a></nav><div id="onglets"><a href="#visite">3D</a><a href="#photos">Photos</a><a href="#projet">Avis</a><a href="#plans">Plans</a><a href="#carte">Carte</a></div></div>
+<div id="bar"><nav id="lieu" aria-label="Choisir la maison"><a href="../" data-lieu>Bergues</a><a href="../gravelines/" data-lieu>Gravelines</a><a href="./" data-lieu aria-current=page>Wormhout</a><a href="../b10/">B10</a></nav><div id="onglets"><a href="#visite">3D</a><a href="#photos">Photos</a><a href="#projet">Avis</a><a href="#plans">Plans</a><a href="#carte">Carte</a></div></div>
 <canvas class="d3" id="c" tabindex="0" aria-label="Maquette 3D de la maison"></canvas><div class="d3" id="lb"></div>
 <header class="d3"><div id="etat" role="group" aria-label="Version de la maison"><button id="e0" aria-pressed="true">Actuel</button><button id="e1" aria-pressed="false">Version famille</button></div><p id="tip"></p><p id="allege" hidden>Affichage allégé : l'accélération graphique de ce navigateur est coupée.</p></header>
 <div class="d3" id="mv" hidden><button id="fw" aria-label="Avancer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 20V5M5 11l7-7 7 7"/></svg></button><button id="bk" aria-label="Reculer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 4v15M5 13l7 7 7-7"/></svg></button></div>
@@ -147,10 +147,10 @@ for(const p of D.parts){const m=D.mats[p.m],g=new T.BufferGeometry();
   if(p.l)g.setAttribute('uv1',new T.Float32BufferAttribute(p.v.map(v=>v/20480),2));
   const q={color:m.c||'#fff'};if(m.t)q.map=tx[m.t];if(p.l&&p.m!=='mitoyen'){q.lightMap=tx[pre+p.l];q.lightMapIntensity=4*P}
   if(p.g[0]==='G')Object.assign(q,{transparent:true,opacity:.13,side:T.DoubleSide,depthWrite:false});if(p.g[0]==='K')q.toneMapped=false;
-  const o=new T.Mesh(g,new T.MeshBasicMaterial(q));(G[p.g]??=new T.Group()).add(o);if(p.g[0]!=='G')pick.push(o)}
+  const o=new T.Mesh(g,new T.MeshBasicMaterial(q));o.userData.m=p.m;(G[p.g]??=new T.Group()).add(o);if(p.g[0]!=='G')pick.push(o)}
 for(const k in G)sc.add(G[k]);return{D,G,pick}}
 const MO=[await charge('maison.json','')];({D,G,pick}=MO[0]);
-const v3=(x,y,z)=>new T.Vector3(x,z,-y);
+const v3=(x,y,z)=>new T.Vector3(x,z,-y);let VO;
 // vues : groupes cachés, cible, distance, azimut, hauteur, exposition
 const V=[['Extérieur','R9 K0 K1 K2',[4.6,13,2.5],36,50,27,1.15],['Rez-de-chaussée','R9 C0 R1 G1 C1 R2 G2 C2 T N K1 K2',[3.3,10.6,.4],27,38,57,1.45],['Étage','R9 C1 R2 G2 C2 T N K0 K2',[3.1,10.2,3.2],25,38,57,1.45],['2e étage','R9 C2 T N K0 K1',[3.1,8.4,6],19,38,54,1.45]];
 // pièces : nom, niveau, x, y, regard x, regard y, exposition, inclinaison
@@ -166,19 +166,19 @@ const LBS=[[null,[['Salon',"97 m² d'un seul tenant",3.1,18.4],['Repas','',3.2,1
 [['Suite','',2.6,18.9],['Dressing','',2.8,16.2],['Bains','',4.6,14.3],['Palier','barreaux verticaux',.7,11.4],['Vide','',3.4,11.3],["Salle d'eau",'',4.6,8.6],['Bureau, amis','',3.8,6.8],['Enfant 1','',3.8,4.3],['Enfant 2','',3.1,1.4]],
 [['Salle de jeux','ou télétravail',3.1,8],['Combles','non décrits',3.1,3.2],['Vide','',3.4,11.9]]]];let LB=LBS[0];
 let mode='orbit',cur=0,lvl=0,hid=new Set,yaw=0,pit=0,az,el,dist,tg=new T.Vector3,pos={x:0,y:0},goal=null,labs=[],dirty=2;
-const key={},inWalk=(x,y,l=lvl)=>{let c=false;for(const r of D.walk[l])for(let i=0,j=r.length-1;i<r.length;j=i++){const[a,b]=r[i],[d,e]=r[j];if((b>y)!==(e>y)&&x<(d-a)*(y-b)/(e-b)+a)c=!c}return c};
+const key={},inWalk=(x,y,l=lvl)=>{if(VO?.bloque(x,y,l))return false;let c=false;for(const r of D.walk[l])for(let i=0,j=r.length-1;i<r.length;j=i++){const[a,b]=r[i],[d,e]=r[j];if((b>y)!==(e>y)&&x<(d-a)*(y-b)/(e-b)+a)c=!c}return c};
 const show=h=>{hid=new Set(h.split(' '));for(const k in G)G[k].visible=!hid.has(k)};
 const press=()=>{for(const[n,o]of[['vues','orbit'],['pieces','walk']])[...$(n).children].forEach((b,i)=>{const y=mode===o&&i===cur;b.setAttribute('aria-pressed',y);if(y){const n=b.parentNode;n.scrollLeft=b.offsetLeft-n.clientWidth/2+b.offsetWidth/2}})};
 function vue(i){mode='orbit';cur=i;const v=V[i];show(v[1]);tg.copy(v3(...v[2]));fit=Math.max(1,.95/cam.aspect);dist=v[3]*fit;az=v[4]*P/180;el=v[5]*P/180;R.toneMappingExposure=v[6];lvl=Math.max(0,i-1);
   $('mv').hidden=true;$('tip').textContent=i?'Touchez le sol pour entrer dans la pièce.':'Glissez pour tourner. Façades et toit supposés : aucune photo ne les montre.';
-  $('lb').innerHTML='';labs=(LB[i]||[]).map(l=>{const b=document.createElement('b'),s=document.createElement('span');b.textContent=l[0];s.textContent=l[1];b.append(s);$('lb').append(b);return[b,v3(l[2],l[3],D.lvl[lvl]+.1)]});press();dirty=2}
+  $('lb').innerHTML='';labs=(LB[i]||[]).map(l=>{const b=document.createElement('b'),s=document.createElement('span');b.textContent=l[0];s.textContent=l[0]==='Garage'&&VO?.on?'Leapmotor B10':l[1];b.append(s);$('lb').append(b);return[b,v3(l[2],l[3],D.lvl[lvl]+.1)]});press();dirty=2}
 let fit=1;
 function piece(i,at){const p=PC[i];mode='walk';cur=i;lvl=p?p[1]:lvl;show('K0 K1 K2'+(lvl<2?' G9x':''));labs=[];$('lb').innerHTML='';goal=null;
   if(p){pos={x:p[2],y:p[3]};yaw=Math.atan2(p[4]-p[2],p[5]-p[3])}else pos=at;pit=p?.[7]??-.06;$('mv').hidden=false;$('tip').textContent='Glissez pour regarder, touchez le sol pour avancer.';press();dirty=2}
 let md=0;const puces=()=>{$('pieces').innerHTML='';PC.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v[0];b.onclick=()=>piece(i);$('pieces').append(b)})};
 const EB=['e0','e1'],lib=v=>EB.forEach(k=>$(k).disabled=v);
 async function modele(m){if(m===md)return;if(!MO[m]){const t=$('tip').textContent;$('tip').textContent='Chargement…';lib(true);try{MO[m]=await charge(...[0,['projet.json','P']][m])}catch(e){$('tip').textContent="Cette version n'a pas pu se charger. Réessaie.";lib(false);return}lib(false);$('tip').textContent=t}
-  for(const k in G)G[k].visible=false;md=m;({D,G,pick}=MO[m]);PC=PCS[m];LB=LBS[m];puces();EB.forEach((k,i)=>$(k).setAttribute('aria-pressed',i===m))}
+  for(const k in G)G[k].visible=false;md=m;({D,G,pick}=MO[m]);await VO?.version();PC=PCS[m];LB=LBS[m];puces();EB.forEach((k,i)=>$(k).setAttribute('aria-pressed',i===m))}
 // même vue quand on bascule : même niveau, ou même position dans la pièce
 async function bascule(m){if(m===md)return;const o=mode,c=cur,l=lvl,p={...pos},y=yaw,t=pit,a=[az,el,dist,tg.clone()];await modele(m);if(md!==m)return;
   if(o==='orbit'){vue(c);[az,el,dist]=a;tg.copy(a[3])}else{lvl=l;const n=inWalk(p.x,p.y)?[p.x,p.y]:near(p.x,p.y,1.2);if(n){let i=-1,b=2.5;PC.forEach((q,k)=>{const d=Math.hypot(q[2]-n[0],q[3]-n[1]);if(q[1]===l&&d<b){b=d;i=k}});piece(-1,{x:n[0],y:n[1]});yaw=y;pit=t;cur=i;press()}else vue(l+1)}dirty=2}
@@ -221,6 +221,7 @@ function step(dt){const mv=(key.f||0)-(key.b||0),rt=(key.r||0)-(key.l||0);
   cam.updateProjectionMatrix();cam.updateMatrixWorld()}
 let fin=0;function draw(net){if(R.lut){R.fast=!net;clearTimeout(fin);if(!net)fin=setTimeout(()=>draw(1),160)}R.render(sc,cam);const w=vw,h=vh;for(const[b,p]of labs){f.copy(p).project(cam);b.style.transform=`translate(${(f.x+1)/2*w}px,${(1-f.y)/2*h}px) translate(-50%,-50%)`}}
 function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(on()){step(dt);if(dirty>0){draw();dirty=R.lut?0:dirty-1}}if(!stop)requestAnimationFrame(loop)}
-let stop=false;const revoir=async()=>{if(!on())return;size();const w=self.vueVoulue;self.vueVoulue=null;if(w){await modele(w.p);if(md===w.p){const n=+w.v.slice(1);w.v[0]==='o'?vue(n):piece(n)}}dirty=2};size();vue(0);addEventListener('vue3d',revoir);revoir();$('wait').remove();requestAnimationFrame(loop);
-self.__t={vue,piece,modele,bascule,get PC(){return PC},shot(){stop=true;for(let i=0;i<30;i++)step(.05);draw(1)},lent:()=>draw(),inWalk,go,pos:()=>pos};
+try{const{voiture}=await import('../js/voiture.js');VO=voiture({T,R,sc,places:[{pose:[3.1,-3.35,-.05,-Math.PI/2]},{pose:[3.1,-3.35,-.05,-Math.PI/2]}],genre:'rue',force:1.6,version:()=>md,redessine:v=>{if(v&&mode==='orbit'){const a=[az,el,dist,tg.clone()];vue(cur);[az,el,dist]=a;tg.copy(a[3])}dirty=2},aller:()=>{const i=PC.findIndex(p=>p[0]==='Garage');if(i>=0)piece(i);else vue(0)}});VO.lier(()=>G)}catch(e){console.error(e)}
+let stop=false;const revoir=async()=>{if(!on())return;size();const w=self.vueVoulue;self.vueVoulue=null;if(w){await modele(w.p);if(md===w.p){const n=+w.v.slice(1);w.v[0]==='o'?vue(n):piece(n)}}dirty=2};size();vue(0);addEventListener('vue3d',revoir);revoir();if(VO&&new URLSearchParams(location.search).has('b10')){await modele(0);await VO.met(true,true)}$('wait').remove();requestAnimationFrame(loop);
+self.__t={get VO(){return VO},vue,piece,modele,bascule,get PC(){return PC},shot(){stop=true;for(let i=0;i<30;i++)step(.05);draw(1)},lent:()=>draw(),inWalk,go,pos:()=>pos};
 </script></body></html>

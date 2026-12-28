@@ -1,6 +1,6 @@
 # Maisons de Bergues, Gravelines et Wormhout
 
-Le sélecteur en haut de page passe d'une maison à l'autre en gardant le même onglet. Bergues est à la racine, Gravelines dans `gravelines/`, Wormhout dans `wormhout/`.
+Le sélecteur en haut de page passe d'une maison à l'autre en gardant le même onglet. Bergues est à la racine, Gravelines dans `gravelines/`, Wormhout dans `wormhout/`. La voiture a sa page dans `b10/`.
 
 ## Bergues
 
@@ -23,3 +23,14 @@ Même structure dans `gravelines/`, avec deux modèles (`maison.json` actuel, `m
 ## Wormhout
 
 Même structure dans `wormhout/`, avec deux modèles (`maison.json` actuel, `projet.json` version famille). `photos/01.jpg` à `11.jpg` : photos de l'annonce ; `vue-*.jpg` : mêmes vues dans la maquette ; `a*.jpg` et `f*.jpg` : comparaisons actuel et version famille. Plan déduit des surfaces par pièce publiées par l'agence et des photos ; façades et toiture supposées. Carte : d'après OpenStreetMap, © les contributeurs OpenStreetMap (ODbL).
+
+## Leapmotor B10
+
+Voiture à l'échelle 1 (4,515 × 1,885 × 1,655 m), à choisir en haut de la vue 3D de chaque maison : dans le garage à Bergues et Gravelines, dans la rue à Wormhout. `b10/` montre la voiture seule, avec six teintes et deux selleries.
+
+- `b10/b10.bin` : maillage pour le site (positions, normales, ombre propre)
+- `b10/leapmotor-b10.glb` et `b10/leapmotor_b10_couleurs-1.0.0.zip` : voiture et module de couleurs pour Blender
+- `js/b10.js` : lecture du modèle, teintes et matières ; `js/voiture.js` : choix de la voiture dans une maison
+- Lien direct vers la voiture dans une maison : `?b10#visite`
+
+Modèle reconstruit d'après des photos. Teintes approchées, mesurées sur des images à l'écran.
