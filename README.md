@@ -18,7 +18,7 @@ Contour mesuré sur le cadastre, à 20-50 cm près. Cloisons et hauteurs estimé
 
 ## Gravelines
 
-Même structure dans `gravelines/`, avec deux modèles (`maison.json` actuel, `meuble.json` meublé). `photos/01.jpg` à `12.jpg` : photos de l'annonce ; `vue-*.jpg` : mêmes vues dans la maquette. Géométrie déduite des photos, sans cadastre : écart possible de 50 cm ou plus. Carte : données © les contributeurs OpenStreetMap (ODbL).
+Même structure dans `gravelines/`, avec deux modèles (`maison.json` actuel, `meuble.json` meublé). `photos/01.jpg` à `12.jpg` : photos de l'annonce ; `vue-*.jpg` : mêmes vues dans la maquette. Contour relevé sur le cadastre, ouvertures sur rue d'après une vue de la façade, cloisons déduites des photos. Carte : données © les contributeurs OpenStreetMap (ODbL).
 
 ## Wormhout
 
