@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leapmotor B10 en 3D</title>
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17191c);--ink:light-dark(#1b1f24,#eef1f4);--mut:light-dark(#57606a,#a9b2bc);--acc:light-dark(#34507d,#a9c1ea);--on:light-dark(#fff,#0e1a2e);--line:light-dark(#d6dbe0,#3a4048)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+#bar{position:fixed;z-index:5;inset:0 0 auto;height:52px;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 8px}
+#lieu{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}#lieu a{color:var(--ink);text-decoration:none;min-height:40px;display:flex;align-items:center;justify-content:center;padding:0 14px;font-weight:650;white-space:nowrap}#lieu a[aria-current]{background:var(--ink);color:var(--bg)}
+@media(max-width:560px){#lieu{flex:1}#lieu a{flex:1 1 auto;padding:0 6px}}
+a{color:var(--acc)}a:focus-visible,button:focus-visible,canvas:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#scene{position:relative;margin-top:52px;height:clamp(250px,min(58vh,72vw),640px);background:#c9ccd0;color:#1b1f24}canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab;outline-offset:-3px!important}
+#wait{position:absolute;inset:0;display:grid;place-content:center;margin:0}
+main{max-width:1080px;margin:0 auto;padding:0 16px 56px}h1{font-size:clamp(30px,5vw,44px);line-height:1.08;margin:26px 0 6px;font-weight:650}h2{font-size:23px;margin:36px 0 8px;font-weight:650}p{max-width:68ch;margin:0 0 12px}.m{color:var(--mut)}
+.r{display:flex;flex-wrap:wrap;gap:8px}button,.bt{font:inherit;min-height:44px;padding:0 14px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:5px;cursor:pointer;display:inline-flex;align-items:center;gap:10px;text-decoration:none}button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+#te{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:8px}#te button{padding:8px 12px;text-align:left}#te i,#se i{width:34px;height:34px;border-radius:50%;border:1px solid var(--mut);flex:none}#se i{width:24px;height:24px}#te small{display:block;color:var(--mut);font-size:14px}
+#vues{padding:10px 0 0}.sc{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:start;font-weight:400;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}thead th{font-weight:650}tbody th{color:var(--mut)}[hidden]{display:none!important}
+</style></head><body>
+<div id="bar"><nav id="lieu" aria-label="Choisir la page"><a href="../">Bergues</a><a href="../gravelines/">Gravelines</a><a href="../wormhout/">Wormhout</a><a href="./" aria-current="page">B10</a></nav></div>
+<div id="scene"><canvas id="c" tabindex="0" role="img" aria-label="Leapmotor B10 en 3D. Glissez ou utilisez les flèches pour tourner autour."></canvas><p id="wait" role="status">Chargement de la voiture…</p></div>
+<main>
+<div id="vues" class="r" role="group" aria-label="Point de vue"></div>
+<h1>Leapmotor B10 Design</h1><p class="m" id="nom" role="status"></p>
+<h2>Carrosserie</h2><div id="te" role="group" aria-label="Couleur de carrosserie"></div>
+<h2>Sellerie</h2><div id="se" class="r" role="group" aria-label="Couleur de sellerie"></div>
+<p class="m" style="margin-top:14px">Teintes approchées, réglées à partir d'images à l'écran. Regardez un échantillon réel avant de commander.</p>
+<h2>La voir dans chaque maison</h2><div class="r"><a class="bt" href="../?b10#visite">Garage de Bergues</a><a class="bt" href="../gravelines/?b10#visite">Garage de Gravelines</a><a class="bt" href="../wormhout/?b10#visite">Rue de Wormhout</a></div>
+<h2>Dans les garages, à côté de la Model Y</h2><div class="sc"><table><thead><tr><th scope="col"></th><th scope="col">Leapmotor B10</th><th scope="col">Tesla Model Y</th></tr></thead><tbody>
+<tr><th scope="row">Longueur</th><td>4,515 m</td><td>4,79 m</td></tr><tr><th scope="row">Largeur sans rétroviseurs</th><td>1,885 m</td><td>1,92 m</td></tr><tr><th scope="row">Hauteur</th><td>1,655 m</td><td>1,62 m</td></tr>
+<tr><th scope="row">Porte de Bergues, 2,20 m : marge de chaque côté de la caisse</th><td>16 cm</td><td>14 cm</td></tr><tr><th scope="row">Porte de Gravelines, 2,28 m : marge de chaque côté de la caisse</th><td>20 cm</td><td>18 cm</td></tr></tbody></table></div>
+<p style="margin-top:12px">La B10 laisse 27 cm de plus au fond du garage. Ces marges ne comptent pas les rétroviseurs : mesurez la vraie voiture avant de vous décider.</p>
+<h2>Fichiers pour Blender</h2><div class="r"><a class="bt" href="leapmotor-b10.glb" download>Voiture (.glb, 3,3 Mo)</a><a class="bt" href="leapmotor_b10_couleurs-1.0.0.zip" download>Module des couleurs (.zip)</a></div>
+<p style="margin-top:12px">Importez la voiture avec Fichier, Importer, glTF. Installez le module depuis les préférences de Blender, puis choisissez la couleur dans l'onglet « Leapmotor » de la vue 3D.</p>
+<h2>Sources</h2><p>Modèle reconstruit d'après des photos et les cotes officielles, sans fichier du constructeur. Teintes : <a href="https://www.teintes.fr/2026/01/leapmotor-b10-2026-couleurs-code.html">teintes.fr</a>. Prix : <a href="https://www.largus.fr/fiche-technique/Leapmotor/B10/I/2026/SUV+5+Portes/BEV+218ch+Pro+Max+67,1+kWh+Design-2967890.html">L'argus</a>, à confirmer chez le concessionnaire.</p>
+</main>
+<script type="module">
+const $=i=>document.getElementById(i),P=Math.PI;let T,R,cv=$('c');
+try{T=await import('../js/three.module.min.js');const{b10,TEINTES,SELLERIES,choix,css}=await import('../js/b10.js');
+for(const a of[true,false])if(!R)try{R=new T.WebGLRenderer({canvas:cv,antialias:a})}catch(e){const n=cv.cloneNode();cv.replaceWith(n);cv=n}
+if(!R){const{SoftRenderer}=await import('../js/soft3d.js');R=new SoftRenderer(T,cv)}
+R.toneMapping=T.NeutralToneMapping;R.toneMappingExposure=R.lut?1.6:1.55;R.setPixelRatio(Math.min(devicePixelRatio,2));
+const sc=new T.Scene,cam=new T.PerspectiveCamera(28,1,.1,80);sc.background=new T.Color('#c9ccd0');
+const sol=new T.Group,sg=new T.CircleGeometry(30,48).toNonIndexed();sg.rotateX(-P/2);sg.translate(0,-.002,0);sol.add(new T.Mesh(sg,new T.MeshBasicMaterial({color:'#c9ccd0',toneMapped:false})));sc.add(sol);
+const V=await b10(T,R,{genre:'studio',force:1});sc.add(V.g);
+let az=.62,el=.16,k=1,sale=true;const but={},tg=new T.Vector3(0,.74,0);
+function dessine(){if(!sale)return;sale=false;const b=$('scene'),w=b.clientWidth,h=b.clientHeight;if(R.vw!==w||R.vh!==h){R.setSize(w,h,false);R.vw=w;R.vh=h;cv.style.width=cv.style.height='100%'}cam.aspect=w/h;
+  const d=k*Math.max(6.4,5.6/(2*Math.tan(cam.fov*P/360)*cam.aspect)+1.2);cam.position.set(tg.x+d*Math.cos(el)*Math.sin(az),tg.y+d*Math.sin(el),tg.z+d*Math.cos(el)*Math.cos(az));cam.lookAt(tg);cam.updateProjectionMatrix();R.render(sc,cam)}
+const re=()=>{if(!sale){sale=true;requestAnimationFrame(dessine)}};
+const maj=()=>{const t=TEINTES[choix.teinte],s=SELLERIES[choix.sellerie];$('nom').textContent=t[1]+' ('+t[2]+'), sellerie '+s[1];[...$('te').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===choix.teinte));[...$('se').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===choix.sellerie));re()};
+const bouton=(p,c,t,s,f)=>{const b=document.createElement('button');b.type='button';if(c){const i=document.createElement('i');i.style.background=css(c);b.append(i)}const d=document.createElement('span');d.textContent=t;if(s){const m=document.createElement('small');m.textContent=s;d.append(m)}b.append(d);b.onclick=f;$(p).append(b)};
+TEINTES.forEach((t,i)=>bouton('te',t[3],t[1],t[2],()=>{V.peindre(i);maj()}));SELLERIES.forEach((t,i)=>bouton('se',t[2],t[1],'',()=>{V.sellerie(i);maj()}));
+for(const[n,a,e]of[['Trois quarts',.62,.16],['Avant',0,.08],['Profil',P/2,.08],['Arrière',P-.62,.16],['Dessus',P/2,1.35]])bouton('vues',null,n,'',()=>{az=a;el=e;k=1;re()});
+let der=null;cv.addEventListener('pointerdown',e=>{der=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointermove',e=>{if(!der)return;az-=(e.clientX-der[0])*.008;el=Math.min(1.45,Math.max(.02,el+(e.clientY-der[1])*.006));der=[e.clientX,e.clientY];re()});for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>{der=null});
+cv.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();k=Math.min(1.8,Math.max(.55,k*Math.exp(e.deltaY*.004)));re()},{passive:false});
+cv.addEventListener('keydown',e=>{const d={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,.07],ArrowDown:[0,-.07]}[e.key];if(!d)return;e.preventDefault();az+=d[0];el=Math.min(1.45,Math.max(.02,el+d[1]));re()});
+addEventListener('resize',re);$('wait').remove();maj();dessine();self.__b={V,R,sc,cam,re}
+}catch(e){console.error(e);$('wait').textContent="La voiture n'a pas pu se charger. Rechargez la page."}
+</script></body></html>
