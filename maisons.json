@@ -181,7 +181,6 @@
      }
     ]
    },
-   "local": null,
    "quartier": {
     "m2": 1988,
     "n": 42,
@@ -458,7 +457,6 @@
      }
     ]
    },
-   "local": null,
    "quartier": {
     "m2": 1800,
     "n": 21,
@@ -621,144 +619,142 @@
       ]
      ],
      "m2": 1413,
-     "ecart": -7,
+     "ecart": 16,
      "notaire": 25300,
      "mois": 2251
     }
    ],
    "energie": null,
    "prix": {
-    "bas": 265000,
-    "milieu": 345000,
-    "haut": 405000,
-    "n": 44,
+    "bas": 200000,
+    "milieu": 275000,
+    "haut": 345000,
+    "n": 64,
     "du": "2023-01-28",
     "au": "2025-12-30",
     "deja": [],
     "ventes": [
      {
-      "adresse": "5 RUE DU TONNELIER",
-      "commune": "Wormhout",
       "date": "2023-07-21",
       "prix": 431000,
-      "s": 244,
+      "s": 218,
       "t": 1052,
-      "dpe": null,
+      "dpe": "C",
       "km": 0.8,
-      "ramene": 325000
+      "adresse": "5 RUE DU TONNELIER",
+      "commune": "Wormhout",
+      "ramene": null
      },
      {
-      "adresse": "16 RUE DU TONNELIER",
-      "commune": "Wormhout",
       "date": "2024-08-31",
       "prix": 405000,
-      "s": 196,
+      "s": 171,
       "t": 1027,
-      "dpe": null,
+      "dpe": "C",
       "km": 0.9,
-      "ramene": 385000
+      "adresse": "16 RUE DU TONNELIER",
+      "commune": "Wormhout",
+      "ramene": null
      },
      {
-      "adresse": "146 CHEM DU ROYE DREVE",
+      "date": "2025-08-27",
+      "prix": 436160,
+      "s": 221,
+      "t": 1090,
+      "dpe": "C",
+      "km": 2.1,
+      "adresse": "418 CHE DU HAUT SPOORTHO",
       "commune": "Wormhout",
-      "date": "2023-09-06",
-      "prix": 307980,
-      "s": 161,
-      "t": 665,
-      "dpe": null,
-      "km": 0.6,
-      "ramene": 390000
+      "ramene": null
      },
      {
-      "adresse": "10 RUE MARIE CURIE",
+      "date": "2023-07-19",
+      "prix": 248100,
+      "s": 126,
+      "t": 410,
+      "dpe": "D",
+      "km": 0.2,
+      "adresse": "21 RUE DE L EGLISE",
       "commune": "Wormhout",
-      "date": "2024-05-29",
-      "prix": 372000,
-      "s": 155,
-      "t": 1500,
-      "dpe": null,
-      "km": 0.6,
-      "ramene": 420000
+      "ramene": null
      },
      {
-      "adresse": "35 AV LECLERC",
-      "commune": "Wormhout",
       "date": "2024-09-17",
       "prix": 140000,
-      "s": 151,
+      "s": 154,
       "t": 462,
-      "dpe": null,
+      "dpe": "D",
       "km": 0.3,
-      "ramene": 205000
+      "adresse": "35 AV LECLERC",
+      "commune": "Wormhout",
+      "ramene": null
      },
      {
-      "adresse": "816 RUE DU 8 MAI",
-      "commune": "Wormhout",
-      "date": "2025-09-19",
-      "prix": 375000,
-      "s": 150,
-      "t": 919,
-      "dpe": null,
-      "km": 0.9,
-      "ramene": 480000
-     },
-     {
-      "adresse": "6 RUE MARIE CURIE",
-      "commune": "Wormhout",
-      "date": "2023-01-28",
-      "prix": 332250,
-      "s": 150,
-      "t": 1372,
-      "dpe": null,
-      "km": 0.5,
-      "ramene": 395000
-     },
-     {
-      "adresse": "9 RUE DES COQUELICOTS",
-      "commune": "Wormhout",
-      "date": "2023-05-31",
-      "prix": 330000,
-      "s": 150,
-      "t": 601,
-      "dpe": null,
+      "date": "2023-10-09",
+      "prix": 175000,
+      "s": 124,
+      "t": 232,
+      "dpe": "C",
       "km": 0.6,
-      "ramene": 460000
+      "adresse": "14 RUE DE CASSEL",
+      "commune": "Wormhout",
+      "ramene": null
      },
      {
-      "adresse": "305 RTE DE BERGUES",
+      "date": "2024-06-19",
+      "prix": 130000,
+      "s": 133,
+      "t": 142,
+      "dpe": "F",
+      "km": 0.3,
+      "adresse": "6 RUE DE BERGUES",
       "commune": "Wormhout",
-      "date": "2025-06-05",
-      "prix": 372600,
-      "s": 146,
-      "t": 1472,
-      "dpe": null,
-      "km": 0.7,
-      "ramene": 450000
+      "ramene": null
      },
      {
-      "adresse": "802 RTE DE BERGUES",
+      "date": "2025-07-29",
+      "prix": 125000,
+      "s": 132,
+      "t": 261,
+      "dpe": "D",
+      "km": 0.6,
+      "adresse": "16 RUE DE CASSEL",
       "commune": "Wormhout",
-      "date": "2024-04-22",
-      "prix": 226500,
-      "s": 142,
-      "t": 1237,
-      "dpe": null,
-      "km": 1.2,
-      "ramene": 290000
+      "ramene": null
+     },
+     {
+      "date": "2024-06-20",
+      "prix": 133650,
+      "s": 128,
+      "t": 105,
+      "dpe": "C",
+      "km": 0.4,
+      "adresse": "62 AV LECLERC",
+      "commune": "Wormhout",
+      "ramene": null
+     },
+     {
+      "date": "2025-09-25",
+      "prix": 150000,
+      "s": 128,
+      "t": 287,
+      "dpe": "D",
+      "km": 0.8,
+      "adresse": "18 ALL DES MARRONNIERS",
+      "commune": "Wormhout",
+      "ramene": null
      }
     ]
    },
    "local": {
-    "bas": 265000,
-    "milieu": 345000,
-    "haut": 405000,
-    "n": 44,
+    "bas": 200000,
+    "milieu": 275000,
+    "haut": 345000,
+    "n": 64,
     "du": "2023-01-28",
     "au": "2025-12-30",
-    "rayon": 5000,
-    "smin": 110,
     "principal": true,
-    "erreur": 18
+    "texte": "Deux calculs sur les ventes de Wormhout se contredisent : environ 200 000 € quand on compte bien le petit terrain, environ 345 000 € si l'on ne regarde que les grandes maisons, presque toutes avec un vrai jardin. Le milieu n'est donc qu'un repère : aucune vente ne ressemble à ce loft."
    },
    "quartier": {
     "m2": 1742,
@@ -1003,16 +999,13 @@
     ]
    },
    "local": {
-    "bas": 260000,
-    "milieu": 320000,
-    "haut": 405000,
-    "n": 145,
-    "du": "2023-01-26",
+    "bas": 230000,
+    "milieu": 290000,
+    "haut": 360000,
+    "n": 100,
+    "du": "2023-01-01",
     "au": "2025-12-30",
-    "rayon": 500,
-    "smin": 50,
-    "principal": false,
-    "erreur": 19
+    "texte": "Second calcul, plus juste, avec la surface du DPE des deux côtés : 100 ventes à moins de 500 m donnent 290 000 €, entre 230 000 et 360 000 €. Erreur médiane : 18 %."
    },
    "quartier": {
     "m2": 3031,
