@@ -36,7 +36,6 @@
       ]
      ],
      "m2": 2244,
-     "ecart": -4,
      "notaire": 29700,
      "mois": 2829
     },
@@ -56,7 +55,6 @@
       ]
      ],
      "m2": 2256,
-     "ecart": -4,
      "notaire": 29700,
      "mois": 2842
     },
@@ -76,111 +74,11 @@
       ]
      ],
      "m2": 2357,
-     "ecart": 0,
      "notaire": 30800,
      "mois": 2961
     }
    ],
    "energie": 1847,
-   "prix": {
-    "bas": 355000,
-    "milieu": 395000,
-    "haut": 445000,
-    "n": 38,
-    "du": "2023-03-03",
-    "au": "2025-12-23",
-    "deja": [],
-    "ventes": [
-     {
-      "adresse": "12 QUAI DES MACONS",
-      "commune": "Bergues",
-      "date": "2025-12-23",
-      "prix": 361000,
-      "s": 180,
-      "t": 169,
-      "dpe": "C",
-      "km": 0.1,
-      "ramene": 420000
-     },
-     {
-      "adresse": "2 ALL DE L ABBAYE",
-      "commune": "Bergues",
-      "date": "2025-03-19",
-      "prix": 355000,
-      "s": 194,
-      "t": 360,
-      "dpe": "C",
-      "km": 0.7,
-      "ramene": 360000
-     },
-     {
-      "adresse": "7 RUE DE LA PTE POSTE",
-      "commune": "Bergues",
-      "date": "2025-04-30",
-      "prix": 417000,
-      "s": 169,
-      "t": 266,
-      "dpe": "D",
-      "km": 0.3,
-      "ramene": 560000
-     },
-     {
-      "adresse": "47 RUE NATIONALE",
-      "commune": "Bergues",
-      "date": "2024-08-28",
-      "prix": 605000,
-      "s": 190,
-      "t": 404,
-      "dpe": "C",
-      "km": 0.1,
-      "ramene": 615000
-     },
-     {
-      "adresse": "23 RTE D HONDSCHOOTE",
-      "commune": "Hoymille",
-      "date": "2024-11-29",
-      "prix": 210000,
-      "s": 171,
-      "t": 267,
-      "dpe": null,
-      "km": 0.9,
-      "ramene": 215000
-     },
-     {
-      "adresse": "4 RUE DU GOUVERNEMENT",
-      "commune": "Bergues",
-      "date": "2025-09-10",
-      "prix": 418000,
-      "s": 154,
-      "t": 166,
-      "dpe": null,
-      "km": 0.3,
-      "ramene": 495000
-     },
-     {
-      "adresse": "24 RTE D HONDSCHOOTE",
-      "commune": "Hoymille",
-      "date": "2025-12-01",
-      "prix": 261740,
-      "s": 150,
-      "t": 267,
-      "dpe": null,
-      "km": 0.9,
-      "ramene": 300000
-     },
-     {
-      "adresse": "12 RUE DU TREFLE",
-      "commune": "Hoymille",
-      "date": "2025-04-02",
-      "prix": 413000,
-      "s": 149,
-      "t": 367,
-      "dpe": "A",
-      "km": 1.5,
-      "ramene": 405000
-     }
-    ]
-   },
    "quartier": {
     "m2": 1988,
     "n": 42,
@@ -346,117 +244,11 @@
       ]
      ],
      "m2": 1933,
-     "ecart": 2,
      "notaire": 30400,
      "mois": 2763
     }
    ],
    "energie": 1374,
-   "prix": {
-    "bas": 290000,
-    "milieu": 385000,
-    "haut": 530000,
-    "n": 26,
-    "du": "2023-07-11",
-    "au": "2025-11-28",
-    "deja": [
-     {
-      "date": "2025-10-10",
-      "prix": 190300,
-      "s": 129
-     }
-    ],
-    "ventes": [
-     {
-      "adresse": "31 RUE AUPICK",
-      "commune": "Gravelines",
-      "date": "2023-08-08",
-      "prix": 351160,
-      "s": 185,
-      "t": 355,
-      "dpe": "D",
-      "km": 0.1,
-      "ramene": 540000
-     },
-     {
-      "adresse": "13 RUE DE LA REPUBLIQUE",
-      "commune": "Gravelines",
-      "date": "2025-03-31",
-      "prix": 200000,
-      "s": 160,
-      "t": 131,
-      "dpe": "D",
-      "km": 0.2,
-      "ramene": 385000
-     },
-     {
-      "adresse": "53 RUE DE L YSER",
-      "commune": "Grand-Fort-Philippe",
-      "date": "2025-04-23",
-      "prix": 210300,
-      "s": 154,
-      "t": 204,
-      "dpe": "C",
-      "km": 2.1,
-      "ramene": 355000
-     },
-     {
-      "adresse": "16 RUE DE DUNKERQUE",
-      "commune": "Bourbourg",
-      "date": "2024-07-24",
-      "prix": 210000,
-      "s": 205,
-      "t": 296,
-      "dpe": null,
-      "km": 6.5,
-      "ramene": 205000
-     },
-     {
-      "adresse": "6 AV DE LA MER",
-      "commune": "Gravelines",
-      "date": "2023-09-28",
-      "prix": 310000,
-      "s": 154,
-      "t": 176,
-      "dpe": "C",
-      "km": 2.2,
-      "ramene": 530000
-     },
-     {
-      "adresse": "25 AV DU GENERAL LECLERC",
-      "commune": "Bourbourg",
-      "date": "2024-12-16",
-      "prix": 250000,
-      "s": 167,
-      "t": 314,
-      "dpe": null,
-      "km": 6.1,
-      "ramene": 290000
-     },
-     {
-      "adresse": "350 RUE ROGER SALENGRO",
-      "commune": "Loon-Plage",
-      "date": "2025-09-22",
-      "prix": 250000,
-      "s": 191,
-      "t": 514,
-      "dpe": null,
-      "km": 6.5,
-      "ramene": 245000
-     },
-     {
-      "adresse": "13 RUE JEAN BART",
-      "commune": "Bourbourg",
-      "date": "2025-11-28",
-      "prix": 160000,
-      "s": 191,
-      "t": 324,
-      "dpe": "E",
-      "km": 6.5,
-      "ramene": 275000
-     }
-    ]
-   },
    "quartier": {
     "m2": 1800,
     "n": 21,
@@ -619,143 +411,11 @@
       ]
      ],
      "m2": 1413,
-     "ecart": 16,
      "notaire": 25300,
      "mois": 2251
     }
    ],
    "energie": null,
-   "prix": {
-    "bas": 200000,
-    "milieu": 275000,
-    "haut": 345000,
-    "n": 64,
-    "du": "2023-01-28",
-    "au": "2025-12-30",
-    "deja": [],
-    "ventes": [
-     {
-      "date": "2023-07-21",
-      "prix": 431000,
-      "s": 218,
-      "t": 1052,
-      "dpe": "C",
-      "km": 0.8,
-      "adresse": "5 RUE DU TONNELIER",
-      "commune": "Wormhout",
-      "ramene": null
-     },
-     {
-      "date": "2024-08-31",
-      "prix": 405000,
-      "s": 171,
-      "t": 1027,
-      "dpe": "C",
-      "km": 0.9,
-      "adresse": "16 RUE DU TONNELIER",
-      "commune": "Wormhout",
-      "ramene": null
-     },
-     {
-      "date": "2025-08-27",
-      "prix": 436160,
-      "s": 221,
-      "t": 1090,
-      "dpe": "C",
-      "km": 2.1,
-      "adresse": "418 CHE DU HAUT SPOORTHO",
-      "commune": "Wormhout",
-      "ramene": null
-     },
-     {
-      "date": "2023-07-19",
-      "prix": 248100,
-      "s": 126,
-      "t": 410,
-      "dpe": "D",
-      "km": 0.2,
-      "adresse": "21 RUE DE L EGLISE",
-      "commune": "Wormhout",
-      "ramene": null
-     },
-     {
-      "date": "2024-09-17",
-      "prix": 140000,
-      "s": 154,
-      "t": 462,
-      "dpe": "D",
-      "km": 0.3,
-      "adresse": "35 AV LECLERC",
-      "commune": "Wormhout",
-      "ramene": null
-     },
-     {
-      "date": "2023-10-09",
-      "prix": 175000,
-      "s": 124,
-      "t": 232,
-      "dpe": "C",
-      "km": 0.6,
-      "adresse": "14 RUE DE CASSEL",
-      "commune": "Wormhout",
-      "ramene": null
-     },
-     {
-      "date": "2024-06-19",
-      "prix": 130000,
-      "s": 133,
-      "t": 142,
-      "dpe": "F",
-      "km": 0.3,
-      "adresse": "6 RUE DE BERGUES",
-      "commune": "Wormhout",
-      "ramene": null
-     },
-     {
-      "date": "2025-07-29",
-      "prix": 125000,
-      "s": 132,
-      "t": 261,
-      "dpe": "D",
-      "km": 0.6,
-      "adresse": "16 RUE DE CASSEL",
-      "commune": "Wormhout",
-      "ramene": null
-     },
-     {
-      "date": "2024-06-20",
-      "prix": 133650,
-      "s": 128,
-      "t": 105,
-      "dpe": "C",
-      "km": 0.4,
-      "adresse": "62 AV LECLERC",
-      "commune": "Wormhout",
-      "ramene": null
-     },
-     {
-      "date": "2025-09-25",
-      "prix": 150000,
-      "s": 128,
-      "t": 287,
-      "dpe": "D",
-      "km": 0.8,
-      "adresse": "18 ALL DES MARRONNIERS",
-      "commune": "Wormhout",
-      "ramene": null
-     }
-    ]
-   },
-   "local": {
-    "bas": 200000,
-    "milieu": 275000,
-    "haut": 345000,
-    "n": 64,
-    "du": "2023-01-28",
-    "au": "2025-12-30",
-    "principal": true,
-    "texte": "Deux calculs sur les ventes de Wormhout se contredisent : environ 200 000 € quand on compte bien le petit terrain, environ 345 000 € si l'on ne regarde que les grandes maisons, presque toutes avec un vrai jardin. Le milieu n'est donc qu'un repère : aucune vente ne ressemble à ce loft."
-   },
    "quartier": {
     "m2": 1742,
     "n": 19,
@@ -873,7 +533,6 @@
       ]
      ],
      "m2": 3117,
-     "ecart": 23,
      "notaire": 28900,
      "mois": 2648
     },
@@ -893,120 +552,11 @@
       ]
      ],
      "m2": 3201,
-     "ecart": 22,
      "notaire": 28600,
      "mois": 2709
     }
    ],
    "energie": 1698,
-   "prix": {
-    "bas": 255000,
-    "milieu": 300000,
-    "haut": 385000,
-    "n": 39,
-    "du": "2024-07-04",
-    "au": "2025-12-30",
-    "deja": [],
-    "ventes": [
-     {
-      "adresse": "162 RUE DES POILUS",
-      "commune": "Dunkerque",
-      "date": "2025-09-22",
-      "prix": 344000,
-      "s": 135,
-      "t": 124,
-      "dpe": "C",
-      "km": 0.1,
-      "ramene": 300000
-     },
-     {
-      "adresse": "11 RUE PASTEUR",
-      "commune": "Dunkerque",
-      "date": "2024-11-14",
-      "prix": 390000,
-      "s": 117,
-      "t": 126,
-      "dpe": "C",
-      "km": 0.2,
-      "ramene": 385000
-     },
-     {
-      "adresse": "91 RUE PASTEUR",
-      "commune": "Dunkerque",
-      "date": "2025-04-24",
-      "prix": 375000,
-      "s": 102,
-      "t": 131,
-      "dpe": "C",
-      "km": 0.2,
-      "ramene": 420000
-     },
-     {
-      "adresse": "296 RUE ARAGO",
-      "commune": "Dunkerque",
-      "date": "2024-07-04",
-      "prix": 272558,
-      "s": 116,
-      "t": 121,
-      "dpe": "C",
-      "km": 0.6,
-      "ramene": 275000
-     },
-     {
-      "adresse": "143 RUE DE L HOTEL DE VILLE",
-      "commune": "Dunkerque",
-      "date": "2024-08-16",
-      "prix": 335000,
-      "s": 133,
-      "t": 119,
-      "dpe": "C",
-      "km": 0.2,
-      "ramene": 295000
-     },
-     {
-      "adresse": "46 RUE DU GENERAL HOCHE",
-      "commune": "Dunkerque",
-      "date": "2025-03-31",
-      "prix": 379000,
-      "s": 111,
-      "t": 92,
-      "dpe": "D",
-      "km": 0.2,
-      "ramene": 460000
-     },
-     {
-      "adresse": "21 RUE FLOQUET",
-      "commune": "Dunkerque",
-      "date": "2025-02-24",
-      "prix": 295000,
-      "s": 116,
-      "t": 118,
-      "dpe": "D",
-      "km": 0.7,
-      "ramene": 335000
-     },
-     {
-      "adresse": "122 AV G C LURAT",
-      "commune": "Dunkerque",
-      "date": "2025-12-08",
-      "prix": 252500,
-      "s": 118,
-      "t": 144,
-      "dpe": "D",
-      "km": 1.6,
-      "ramene": 280000
-     }
-    ]
-   },
-   "local": {
-    "bas": 230000,
-    "milieu": 290000,
-    "haut": 360000,
-    "n": 100,
-    "du": "2023-01-01",
-    "au": "2025-12-30",
-    "texte": "Second calcul, plus juste, avec la surface du DPE des deux côtés : 100 ventes à moins de 500 m donnent 290 000 €, entre 230 000 et 360 000 €. Erreur médiane : 18 %."
-   },
    "quartier": {
     "m2": 3031,
     "n": 72,
