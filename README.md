@@ -1,6 +1,6 @@
-# Maisons de Bergues, Gravelines, Wormhout et Dunkerque
+# Maisons de Bergues, Gravelines, Wormhout et Dunkerque (deux maisons)
 
-Le sélecteur en haut de page passe d'une maison à l'autre en gardant le même onglet. Bergues est à la racine, Gravelines dans `gravelines/`, Wormhout dans `wormhout/`, Dunkerque dans `dunkerque/`. La voiture a sa page dans `b10/`.
+Le sélecteur en haut de page passe d'une maison à l'autre en gardant le même onglet. Bergues est à la racine, Gravelines dans `gravelines/`, Wormhout dans `wormhout/`, Dunkerque dans `dunkerque/` (45 rue Bir Hakeim) et `poilus/` (111 rue des Poilus). La voiture a sa page dans `b10/`.
 
 Le site est publié sur https://2003.cosmics.fr/maquettes/ ; l'ancienne adresse GitHub Pages y renvoie, vers la même page et le même onglet. Il est relié à la liste des maisons en vente (bouton ☰).
 
@@ -39,9 +39,17 @@ Même structure dans `wormhout/`, avec deux modèles (`maison.json` actuel, `pro
 - Surfaces par pièce : fiche de l'agence Inovimo, réf. VM2161. Surface de 118,4 m² et énergie : DPE de l'Ademe, août 2026.
 - Prix voisins : ventes DVF 2024 et 2025, État. Risques : Géorisques et Géoportail de l'urbanisme. Distances à pied : IGN. Carte : © les contributeurs OpenStreetMap (ODbL).
 
+## Rue des Poilus
+
+111 rue des Poilus, Dunkerque (adresse probable). Même structure dans `poilus/`, avec un seul modèle : `maison.json` (état actuel). `photos/01.jpg` à `13.jpg` : photos de l'annonce ; `vue-01.jpg` à `vue-13.jpg` : mêmes vues dans la maquette, au même cadrage. `plans/` : trois niveaux, coupe, plan de masse et quartier, calculés à partir des cotes de la maquette.
+
+- Sûr : parcelle BR 283 et contour (cadastre), façade (modelée d'après une vue de la rue), pièces visibles sur les photos.
+- Supposé : cloisons du haut, plusieurs portes, hauteurs, pentes du toit, intérieur des toilettes. La cave n'est pas modélisée.
+- Surface, énergie et prix : annonce Efficity du 24 décembre 2026. Distances à vol d'oiseau, mesurées sur le plan. Carte : © les contributeurs OpenStreetMap (ODbL).
+
 ## Leapmotor B10
 
-Voiture à l'échelle 1 (4,515 × 1,885 × 1,655 m), à choisir en haut de la vue 3D de chaque maison : dans le garage à Bergues et Gravelines, dans la rue à Wormhout et Dunkerque. `b10/` montre la voiture seule, avec six teintes et deux selleries.
+Voiture à l'échelle 1 (4,515 × 1,885 × 1,655 m), à choisir en haut de la vue 3D de chaque maison : dans le garage à Bergues et Gravelines, dans la rue à Wormhout et dans les deux maisons de Dunkerque. `b10/` montre la voiture seule, avec six teintes et deux selleries.
 
 - `b10/b10.bin` : maillage pour le site (positions, normales, ombre propre)
 - `b10/leapmotor-b10.glb` et `b10/leapmotor_b10_couleurs-1.0.0.zip` : voiture et module de couleurs pour Blender
