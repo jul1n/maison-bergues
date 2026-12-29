@@ -26,10 +26,12 @@ Même structure dans `wormhout/`, avec deux modèles (`maison.json` actuel, `pro
 
 ## Dunkerque
 
-45 rue Bir Hakeim, Malo-les-Bains. Même structure dans `dunkerque/`, avec un seul modèle (`maison.json`). `photos/01.jpg` à `12.jpg` : photos des annonces ; `vue-01.jpg` à `vue-12.jpg` : mêmes vues dans la maquette, au même cadrage. `plans/` : trois niveaux, coupe, plan de masse et quartier.
+45 rue Bir Hakeim, Malo-les-Bains. Même structure dans `dunkerque/`, avec deux modèles : `maison.json` (état actuel) et `projet.json` (version famille, lumières `tex/PL*.jpg`). Les deux partagent les murs et l'escalier. `photos/a-*.jpg` et `f-*.jpg` : mêmes cadrages dans les deux versions. `photos/01.jpg` à `12.jpg` : photos des annonces ; `vue-01.jpg` à `vue-12.jpg` : mêmes vues dans la maquette, au même cadrage. `plans/` : trois niveaux, coupe, cour en version famille, plan de masse et quartier.
 
 - Sûr : contour et parcelle (cadastre, BR 228, 98 m²), façade (modelée d'après une vue de la rue), place des pièces du rez-de-chaussée et de la suite (photos).
-- Supposé : escaliers, cloisons du 1er côté rue, plan du 2e étage, pentes du toit, hauteurs, cave, aspect des pièces sans photo.
+- Déduit : premier escalier, d'après les manteaux visibles derrière la porte noire de la cuisine.
+- Idée de décor, pas un projet technique : la version famille (deux enfants, 2 et 7 ans, cour comprise).
+- Supposé : second escalier, porte de cave, cloisons du 1er côté rue, plan du 2e étage, pentes du toit, hauteurs, cave, aspect des pièces sans photo.
 - Surfaces par pièce : fiche de l'agence Inovimo, réf. VM2161. Surface de 118,4 m² et énergie : DPE de l'Ademe, août 2026.
 - Prix voisins : ventes DVF 2024 et 2025, État. Risques : Géorisques et Géoportail de l'urbanisme. Distances à pied : IGN. Carte : © les contributeurs OpenStreetMap (ODbL).
 
