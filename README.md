@@ -2,7 +2,7 @@
 
 Le sélecteur en haut de page passe d'une maison à l'autre en gardant le même onglet. Bergues est à la racine, Gravelines dans `gravelines/`, Wormhout dans `wormhout/`, Dunkerque dans `dunkerque/`. La voiture a sa page dans `b10/`.
 
-Le site est aussi publié sur https://2003.cosmics.fr/maquettes/, relié à la liste des maisons en vente (bouton ☰).
+Le site est publié sur https://2003.cosmics.fr/maquettes/ ; l'ancienne adresse GitHub Pages y renvoie, vers la même page et le même onglet. Il est relié à la liste des maisons en vente (bouton ☰).
 
 Onglet « Prix » : `js/prix.js` lit `maisons.json` (annonces, position exacte, estimation, ventes voisines, isolation, risques, commodités). Ce fichier est calculé avec l'outil localiser.cosmics.fr ; il est refait à chaque publication sur 2003.cosmics.fr. Sources : ventes DVF, DPE de l'Ademe, Géorisques, Géoportail de l'urbanisme, OpenStreetMap (ODbL).
 
