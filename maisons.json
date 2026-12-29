@@ -181,6 +181,7 @@
      }
     ]
    },
+   "local": null,
    "quartier": {
     "m2": 1988,
     "n": 42,
@@ -457,6 +458,7 @@
      }
     ]
    },
+   "local": null,
    "quartier": {
     "m2": 1800,
     "n": 21,
@@ -619,77 +621,144 @@
       ]
      ],
      "m2": 1413,
-     "ecart": 31,
+     "ecart": -7,
      "notaire": 25300,
      "mois": 2251
     }
    ],
    "energie": null,
    "prix": {
-    "bas": 245000,
-    "milieu": 245000,
-    "haut": 305000,
-    "n": 5,
-    "du": "2023-02-06",
-    "au": "2025-12-24",
+    "bas": 265000,
+    "milieu": 345000,
+    "haut": 405000,
+    "n": 44,
+    "du": "2023-01-28",
+    "au": "2025-12-30",
     "deja": [],
     "ventes": [
      {
-      "adresse": "4 RTE DE BOLLEZEELE",
-      "commune": "Zegerscappel",
-      "date": "2024-12-13",
-      "prix": 195000,
-      "s": 180,
-      "t": 337,
-      "dpe": "C",
-      "km": 6,
-      "ramene": 245000
-     },
-     {
-      "adresse": "24 RUE DU CONTOUR DE L'EGLISE",
-      "commune": "West-Cappel",
-      "date": "2024-12-04",
-      "prix": 216000,
-      "s": 195,
-      "t": 436,
+      "adresse": "5 RUE DU TONNELIER",
+      "commune": "Wormhout",
+      "date": "2023-07-21",
+      "prix": 431000,
+      "s": 244,
+      "t": 1052,
       "dpe": null,
-      "km": 5.7,
-      "ramene": 245000
+      "km": 0.8,
+      "ramene": 325000
      },
      {
-      "adresse": "1474 RTE DE STEENVOORDE",
-      "commune": "Oudezeele",
-      "date": "2023-07-12",
-      "prix": 220000,
-      "s": 209,
-      "t": 406,
-      "dpe": "E",
-      "km": 6.3,
-      "ramene": 305000
-     },
-     {
-      "adresse": "130 RUE DES JACINTHES",
-      "commune": "Herzeele",
-      "date": "2025-12-24",
-      "prix": 346000,
-      "s": 178,
-      "t": 691,
-      "dpe": "B",
-      "km": 4.5,
-      "ramene": 355000
-     },
-     {
-      "adresse": "1651 RTE DE STEENVOORDE",
-      "commune": "Oudezeele",
-      "date": "2023-02-06",
-      "prix": 315250,
-      "s": 180,
-      "t": 897,
+      "adresse": "16 RUE DU TONNELIER",
+      "commune": "Wormhout",
+      "date": "2024-08-31",
+      "prix": 405000,
+      "s": 196,
+      "t": 1027,
       "dpe": null,
-      "km": 6.5,
-      "ramene": 355000
+      "km": 0.9,
+      "ramene": 385000
+     },
+     {
+      "adresse": "146 CHEM DU ROYE DREVE",
+      "commune": "Wormhout",
+      "date": "2023-09-06",
+      "prix": 307980,
+      "s": 161,
+      "t": 665,
+      "dpe": null,
+      "km": 0.6,
+      "ramene": 390000
+     },
+     {
+      "adresse": "10 RUE MARIE CURIE",
+      "commune": "Wormhout",
+      "date": "2024-05-29",
+      "prix": 372000,
+      "s": 155,
+      "t": 1500,
+      "dpe": null,
+      "km": 0.6,
+      "ramene": 420000
+     },
+     {
+      "adresse": "35 AV LECLERC",
+      "commune": "Wormhout",
+      "date": "2024-09-17",
+      "prix": 140000,
+      "s": 151,
+      "t": 462,
+      "dpe": null,
+      "km": 0.3,
+      "ramene": 205000
+     },
+     {
+      "adresse": "816 RUE DU 8 MAI",
+      "commune": "Wormhout",
+      "date": "2025-09-19",
+      "prix": 375000,
+      "s": 150,
+      "t": 919,
+      "dpe": null,
+      "km": 0.9,
+      "ramene": 480000
+     },
+     {
+      "adresse": "6 RUE MARIE CURIE",
+      "commune": "Wormhout",
+      "date": "2023-01-28",
+      "prix": 332250,
+      "s": 150,
+      "t": 1372,
+      "dpe": null,
+      "km": 0.5,
+      "ramene": 395000
+     },
+     {
+      "adresse": "9 RUE DES COQUELICOTS",
+      "commune": "Wormhout",
+      "date": "2023-05-31",
+      "prix": 330000,
+      "s": 150,
+      "t": 601,
+      "dpe": null,
+      "km": 0.6,
+      "ramene": 460000
+     },
+     {
+      "adresse": "305 RTE DE BERGUES",
+      "commune": "Wormhout",
+      "date": "2025-06-05",
+      "prix": 372600,
+      "s": 146,
+      "t": 1472,
+      "dpe": null,
+      "km": 0.7,
+      "ramene": 450000
+     },
+     {
+      "adresse": "802 RTE DE BERGUES",
+      "commune": "Wormhout",
+      "date": "2024-04-22",
+      "prix": 226500,
+      "s": 142,
+      "t": 1237,
+      "dpe": null,
+      "km": 1.2,
+      "ramene": 290000
      }
     ]
+   },
+   "local": {
+    "bas": 265000,
+    "milieu": 345000,
+    "haut": 405000,
+    "n": 44,
+    "du": "2023-01-28",
+    "au": "2025-12-30",
+    "rayon": 5000,
+    "smin": 110,
+    "principal": true,
+    "erreur": 18
    },
    "quartier": {
     "m2": 1742,
@@ -932,6 +1001,18 @@
       "ramene": 280000
      }
     ]
+   },
+   "local": {
+    "bas": 260000,
+    "milieu": 320000,
+    "haut": 405000,
+    "n": 145,
+    "du": "2023-01-26",
+    "au": "2025-12-30",
+    "rayon": 500,
+    "smin": 50,
+    "principal": false,
+    "erreur": 19
    },
    "quartier": {
     "m2": 3031,
