@@ -678,6 +678,40 @@
     "alertes": []
    },
    "localiser": "https://localiser.cosmics.fr/#bien=1&lieu=Dunkerque+%2859240%29&insee=59183&type=maison&surface=118.4&terrain=98&conso=C&prix=369000&dateDpe=2026-08-07"
+  },
+  {
+   "cle": "poilus",
+   "dossier": "poilus/",
+   "nom": "Rue des Poilus",
+   "adresse": "111 rue des Poilus, 59240 Dunkerque",
+   "sur": "probable",
+   "insee": "59183",
+   "parcelle": "BR 283",
+   "lat": 51.04751,
+   "lon": 2.39812,
+   "surface": 131,
+   "terrain": 90,
+   "classe": "D",
+   "image": "photos/02.jpg",
+   "annonces": [
+    {
+     "qui": "Efficity",
+     "prix": 395000,
+     "net": 395000,
+     "s": 131,
+     "liens": [
+      [
+       "Bien'ici",
+       "https://www.bienici.com/annonce/vente/dunkerque/maison/5pieces/ag750129-569280869"
+      ]
+     ],
+     "m2": 3015,
+     "notaire": 30800,
+     "mois": 2990
+    }
+   ],
+   "energie": 3695,
+   "localiser": "https://localiser.cosmics.fr/#bien=1&lieu=Dunkerque+%2859240%29&insee=59183&type=maison&surface=131&terrain=90&conso=D&prix=395000"
   }
  ]
 }
