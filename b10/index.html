@@ -8,7 +8,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Work Sans",system-ui,sans-serif;overflow-x:clip}
 #bar{position:fixed;z-index:5;inset:0 0 auto;height:52px;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 8px}
 #lieu{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}#lieu a{color:var(--ink);text-decoration:none;min-height:40px;display:flex;align-items:center;justify-content:center;padding:0 14px;font-weight:650;white-space:nowrap}#lieu a[aria-current]{background:var(--ink);color:var(--bg)}
-@media(max-width:560px){#lieu{flex:1}#lieu a{flex:1 1 auto;padding:0 6px}}
+#lieu a+a{border-left:1px solid var(--line)}@media(max-width:560px){#lieu{flex:1}#lieu a{flex:1 1 auto;padding:0 6px}}@media(max-width:430px){#lieu a{font-size:13.5px;padding:0 3px}}
 a{color:var(--acc)}a:focus-visible,button:focus-visible,canvas:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 #scene{position:relative;margin-top:52px;height:clamp(250px,min(58vh,72vw),640px);background:#c9ccd0;color:#1b1f24}canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab;outline-offset:-3px!important}
 #wait{position:absolute;inset:0;display:grid;place-content:center;margin:0}
@@ -17,7 +17,7 @@ main{max-width:1080px;margin:0 auto;padding:0 16px 56px}h1{font-size:clamp(30px,
 #te{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:8px}#te button{padding:8px 12px;text-align:left}#te i,#se i{width:34px;height:34px;border-radius:50%;border:1px solid var(--mut);flex:none}#se i{width:24px;height:24px}#te small{display:block;color:var(--mut);font-size:14px}
 #vues{padding:10px 0 0}.sc{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:start;font-weight:400;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}thead th{font-weight:650}tbody th{color:var(--mut)}[hidden]{display:none!important}
 </style></head><body>
-<div id="bar"><nav id="lieu" aria-label="Choisir la page"><a href="../">Bergues</a><a href="../gravelines/">Gravelines</a><a href="../wormhout/">Wormhout</a><a href="./" aria-current="page">B10</a></nav></div>
+<div id="bar"><nav id="lieu" aria-label="Choisir la page"><a href="../">Bergues</a><a href="../gravelines/">Gravelines</a><a href="../wormhout/">Wormhout</a><a href="../dunkerque/">Dunkerque</a><a href="./" aria-current="page">B10</a></nav></div>
 <div id="scene"><canvas id="c" tabindex="0" role="img" aria-label="Leapmotor B10 en 3D. Glissez ou utilisez les flèches pour tourner autour."></canvas><p id="wait" role="status">Chargement de la voiture…</p></div>
 <main>
 <div id="vues" class="r" role="group" aria-label="Point de vue"></div>
@@ -25,7 +25,7 @@ main{max-width:1080px;margin:0 auto;padding:0 16px 56px}h1{font-size:clamp(30px,
 <h2>Carrosserie</h2><div id="te" role="group" aria-label="Couleur de carrosserie"></div>
 <h2>Sellerie</h2><div id="se" class="r" role="group" aria-label="Couleur de sellerie"></div>
 <p class="m" style="margin-top:14px">Teintes approchées, réglées à partir d'images à l'écran. Regardez un échantillon réel avant de commander.</p>
-<h2>La voir dans chaque maison</h2><div class="r"><a class="bt" href="../?b10#visite">Garage de Bergues</a><a class="bt" href="../gravelines/?b10#visite">Garage de Gravelines</a><a class="bt" href="../wormhout/?b10#visite">Rue de Wormhout</a></div>
+<h2>La voir dans chaque maison</h2><div class="r"><a class="bt" href="../?b10#visite">Garage de Bergues</a><a class="bt" href="../gravelines/?b10#visite">Garage de Gravelines</a><a class="bt" href="../wormhout/?b10#visite">Rue de Wormhout</a><a class="bt" href="../dunkerque/?b10#visite">Rue de Dunkerque</a></div>
 <h2>Dans les garages, à côté de la Model Y</h2><div class="sc"><table><thead><tr><th scope="col"></th><th scope="col">Leapmotor B10</th><th scope="col">Tesla Model Y</th></tr></thead><tbody>
 <tr><th scope="row">Longueur</th><td>4,515 m</td><td>4,79 m</td></tr><tr><th scope="row">Largeur sans rétroviseurs</th><td>1,885 m</td><td>1,92 m</td></tr><tr><th scope="row">Hauteur</th><td>1,655 m</td><td>1,62 m</td></tr>
 <tr><th scope="row">Porte de Bergues, 2,20 m : marge de chaque côté de la caisse</th><td>16 cm</td><td>14 cm</td></tr><tr><th scope="row">Porte de Gravelines, 2,28 m : marge de chaque côté de la caisse</th><td>20 cm</td><td>18 cm</td></tr></tbody></table></div>

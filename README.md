@@ -1,6 +1,6 @@
-# Maisons de Bergues, Gravelines et Wormhout
+# Maisons de Bergues, Gravelines, Wormhout et Dunkerque
 
-Le sélecteur en haut de page passe d'une maison à l'autre en gardant le même onglet. Bergues est à la racine, Gravelines dans `gravelines/`, Wormhout dans `wormhout/`. La voiture a sa page dans `b10/`.
+Le sélecteur en haut de page passe d'une maison à l'autre en gardant le même onglet. Bergues est à la racine, Gravelines dans `gravelines/`, Wormhout dans `wormhout/`, Dunkerque dans `dunkerque/`. La voiture a sa page dans `b10/`.
 
 ## Bergues
 
@@ -24,9 +24,18 @@ Même structure dans `gravelines/`, avec deux modèles (`maison.json` actuel, `m
 
 Même structure dans `wormhout/`, avec deux modèles (`maison.json` actuel, `projet.json` version famille). `photos/01.jpg` à `11.jpg` : photos de l'annonce ; `vue-*.jpg` : mêmes vues dans la maquette ; `a*.jpg` et `f*.jpg` : comparaisons actuel et version famille. Plan déduit des surfaces par pièce publiées par l'agence et des photos ; façades et toiture supposées. Carte : d'après OpenStreetMap, © les contributeurs OpenStreetMap (ODbL).
 
+## Dunkerque
+
+45 rue Bir Hakeim, Malo-les-Bains. Même structure dans `dunkerque/`, avec un seul modèle (`maison.json`). `photos/01.jpg` à `12.jpg` : photos des annonces ; `vue-01.jpg` à `vue-12.jpg` : mêmes vues dans la maquette, au même cadrage. `plans/` : trois niveaux, coupe, plan de masse et quartier.
+
+- Sûr : contour et parcelle (cadastre, BR 228, 98 m²), façade (modelée d'après une vue de la rue), place des pièces du rez-de-chaussée et de la suite (photos).
+- Supposé : escaliers, cloisons du 1er côté rue, plan du 2e étage, pentes du toit, hauteurs, cave, aspect des pièces sans photo.
+- Surfaces par pièce : fiche de l'agence Inovimo, réf. VM2161. Surface de 118,4 m² et énergie : DPE de l'Ademe, août 2026.
+- Prix voisins : ventes DVF 2024 et 2025, État. Risques : Géorisques et Géoportail de l'urbanisme. Distances à pied : IGN. Carte : © les contributeurs OpenStreetMap (ODbL).
+
 ## Leapmotor B10
 
-Voiture à l'échelle 1 (4,515 × 1,885 × 1,655 m), à choisir en haut de la vue 3D de chaque maison : dans le garage à Bergues et Gravelines, dans la rue à Wormhout. `b10/` montre la voiture seule, avec six teintes et deux selleries.
+Voiture à l'échelle 1 (4,515 × 1,885 × 1,655 m), à choisir en haut de la vue 3D de chaque maison : dans le garage à Bergues et Gravelines, dans la rue à Wormhout et Dunkerque. `b10/` montre la voiture seule, avec six teintes et deux selleries.
 
 - `b10/b10.bin` : maillage pour le site (positions, normales, ombre propre)
 - `b10/leapmotor-b10.glb` et `b10/leapmotor_b10_couleurs-1.0.0.zip` : voiture et module de couleurs pour Blender
