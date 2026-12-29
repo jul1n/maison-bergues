@@ -2,13 +2,17 @@
 
 Le sélecteur en haut de page passe d'une maison à l'autre en gardant le même onglet. Bergues est à la racine, Gravelines dans `gravelines/`, Wormhout dans `wormhout/`, Dunkerque dans `dunkerque/`. La voiture a sa page dans `b10/`.
 
+Le site est aussi publié sur https://2003.cosmics.fr/maquettes/, relié à la liste des maisons en vente (bouton ☰).
+
+Onglet « Prix » : `js/prix.js` lit `maisons.json` (annonces, position exacte, estimation, ventes voisines, isolation, risques, commodités). Ce fichier est calculé avec l'outil localiser.cosmics.fr ; il est refait à chaque publication sur 2003.cosmics.fr. Sources : ventes DVF, DPE de l'Ademe, Géorisques, Géoportail de l'urbanisme, OpenStreetMap (ODbL).
+
 ## Bergues
 
-Maquette 3D (actuel, projet, V2, V3, V4), photos, plans et carte d'une maison de ville.
+Maquette 3D (actuel et projet), photos, plans et carte d'une maison de ville.
 
 - `index.html` : le site, sans compilation (three.js est dans `js/`, avec un rendu de secours sans WebGL)
 - `maison.json`, `tex/` : géométrie, textures et lumière précalculée
-- `projet.json`, `v2.json`, `v3.json`, `v4.json` : modèles du projet d'origine et de ses versions
+- `projet.json` : modèle du projet (l'ancienne V4 ; le projet d'origine, la V2 et la V3 restent dans l'historique Git)
 - `photos/` : photos des annonces (notaire, Laforêt, Orpi) et fond de carte IGN
 - `plans/` : dessins SVG et planches A3 au 1:100
 

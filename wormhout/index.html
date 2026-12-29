@@ -34,7 +34,7 @@ button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:va
 #lieu a+a{border-left:1px solid var(--line)}@media(max-width:430px){#bar #lieu a{font-size:13.5px;padding:0 3px}}
 </style>
 </head><body>
-<div id="bar"><nav id="lieu" aria-label="Choisir la maison"><a href="../" data-lieu>Bergues</a><a href="../gravelines/" data-lieu>Gravelines</a><a href="./" data-lieu aria-current=page>Wormhout</a><a href="../dunkerque/" data-lieu>Dunkerque</a><a href="../b10/">B10</a></nav><div id="onglets"><a href="#visite">3D</a><a href="#photos">Photos</a><a href="#projet">Avis</a><a href="#plans">Plans</a><a href="#carte">Carte</a></div></div>
+<div id="bar"><nav id="lieu" aria-label="Choisir la maison"><a href="https://2003.cosmics.fr/" aria-label="Toutes les maisons en vente" title="Toutes les maisons en vente"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></a><a href="../" data-lieu>Bergues</a><a href="../gravelines/" data-lieu>Gravelines</a><a href="./" data-lieu aria-current=page>Wormhout</a><a href="../dunkerque/" data-lieu>Dunkerque</a><a href="../b10/">B10</a></nav><div id="onglets"><a href="#visite">3D</a><a href="#photos">Photos</a><a href="#projet">Avis</a><a href="#plans">Plans</a><a href="#carte">Carte</a><a href="#prix">Prix</a></div></div>
 <canvas class="d3" id="c" tabindex="0" aria-label="Maquette 3D de la maison"></canvas><div class="d3" id="lb"></div>
 <header class="d3"><div id="etat" role="group" aria-label="Version de la maison"><button id="e0" aria-pressed="true">Actuel</button><button id="e1" aria-pressed="false">Version famille</button></div><p id="tip"></p><p id="allege" hidden>Affichage allégé : l'accélération graphique de ce navigateur est coupée.</p></header>
 <div class="d3" id="mv" hidden><button id="fw" aria-label="Avancer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 20V5M5 11l7-7 7 7"/></svg></button><button id="bk" aria-label="Reculer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 4v15M5 13l7 7 7-7"/></svg></button></div>
@@ -106,15 +106,17 @@ figure{margin:0 auto;max-width:1240px;padding:22px 16px;display:grid;grid-templa
 <section style="padding-bottom:18px"><h1>28 place du Général de Gaulle, à Wormhout</h1><p style="margin-top:12px">Adresse très probable, à confirmer auprès de l'agence, qui ne la communique pas. Le loft serait au 28 ou 28 bis, en fond de cour, sur la parcelle AH 0366 de 279 m².</p></section>
 <div id="map"><img src="plans/centre.svg" alt="Schéma du centre de Wormhout : la maison, la place, l'église, les écoles et les rues principales"></div>
 <section style="padding-top:12px;padding-bottom:0"><p>Schéma simplifié, d'après OpenStreetMap, © les contributeurs OpenStreetMap.</p>
-<div class="lien"><a href="https://www.openstreetmap.org/?mlat=50.88195&amp;mlon=2.46910#map=18/50.88195/2.46910">Ouvrir dans OpenStreetMap</a><a href="https://www.google.com/maps/search/?api=1&amp;query=28+place+du+G%C3%A9n%C3%A9ral+de+Gaulle+59470+Wormhout">Ouvrir dans Google Maps</a></div>
+<div class="lien"><a href="https://www.openstreetmap.org/?mlat=50.88195&amp;mlon=2.46910#map=18/50.88195/2.46910">Ouvrir dans OpenStreetMap</a><a href="https://www.google.com/maps/search/?api=1&amp;query=50.881941,2.469109">Ouvrir dans Google Maps</a></div>
 <div id="gm" hidden></div></section>
 <section style="padding-top:16px"><h2>Écoles à pied depuis la maison</h2><p>Distances indiquées par l'annonce.</p>
 <div class="bar"><b>École primaire privée Sainte-Union</b><span>157 m, 4 min</span><i style="--w:36%"></i></div><div class="bar"><b>Collège public du Houtland</b><span>377 m, 6 min</span><i style="--w:87%"></i></div><div class="bar"><b>Collège privé Sainte-Union</b><span>431 m, 7 min</span><i style="--w:100%"></i></div>
 <p>L'école publique Roger Salengro, rue de Ledringhem, est à environ 330 m de l'église à vol d'oiseau. L'annonce ne donne pas sa distance.</p></section>
 <section style="padding-bottom:48px"><h2>Vers Gravelines : 38 km, 37 minutes</h2><p>Trajet en voiture du centre de Wormhout à la centrale, par la D916, la N225 et l'A16. Calcul OpenStreetMap, sans bouchons : à tester un matin de semaine.</p></section>
 </main>
+<main id="prix" hidden></main>
+<script src="../js/prix.js" data-maison="wormhout" defer></script>
 <script>
-{const $=i=>document.getElementById(i),V=['visite','photos','projet','plans','carte'];
+{const $=i=>document.getElementById(i),V=['visite','photos','projet','plans','carte','prix'];
 const PH=JSON.parse($('phd').textContent);let k=0;const gal=$('gal');
 const IM=PH.flatMap(p=>[['photos/'+p[0]+'.jpg',p[1]+', photo'],['photos/vue-'+p[0]+'.jpg',p[1]+', maquette']]);
 gal.innerHTML=PH.map((p,i)=>`<li><div class="pair">${[0,1].map(j=>`<button data-i="${2*i+j}"><img src="${IM[2*i+j][0]}" width="1209" height="800" loading="lazy" alt="${IM[2*i+j][1]}"><span>${j?'Maquette':'Photo'}</span></button>`).join('')}</div><b>${i+1}. ${p[1]}</b><p>${p[2]}</p><button class="v3d" data-v="${p[3]}">Voir en 3D</button></li>`).join('');
@@ -123,7 +125,7 @@ const va=(p,v)=>{self.vueVoulue={p,v};location.hash='visite';self.dispatchEvent(
 gal.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v)va(0,b.dataset.v);else{show(+b.dataset.i);$('vis').showModal()}});
 $('vp').onclick=()=>show(k-1);$('vn').onclick=()=>show(k+1);$('vx').onclick=()=>$('vis').close();
 $('vis').addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(k+1);if(e.key==='ArrowLeft')show(k-1)});
-let mp=0;const carte=()=>{if(mp++||!/github\.io$|^localhost$/.test(location.hostname))return;const f=document.createElement('iframe');f.src='https://www.google.com/maps?q=28+place+du+G%C3%A9n%C3%A9ral+de+Gaulle,+59470+Wormhout&z=17&hl=fr&output=embed';f.title='Carte Google Maps du 28 place du Général de Gaulle à Wormhout';f.allowFullscreen=true;$('gm').hidden=false;$('gm').append(f)};
+let mp=0;const carte=()=>{if(mp++||!/github\.io$|^localhost$|^2003\.cosmics\.fr$/.test(location.hostname))return;const f=document.createElement('iframe');f.src='https://www.google.com/maps?q=50.881941,2.469109&z=18&hl=fr&output=embed';f.title='Carte Google Maps du 28 place du Général de Gaulle à Wormhout';f.allowFullscreen=true;$('gm').hidden=false;$('gm').append(f)};
 let old='';const route=()=>{let h=location.hash.slice(1);if(!V.includes(h))h='visite';if(h===old)return;old=h;document.body.classList.toggle('v3',h==='visite');for(const m of V.slice(1))$(m).hidden=m!==h;document.querySelectorAll('[data-lieu]').forEach(a=>{a.href=a.getAttribute('href').split('#')[0]+'#'+h});document.querySelectorAll('#onglets a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(h==='carte')carte();scrollTo(0,0);self.dispatchEvent(new Event('vue3d'))};
 addEventListener('hashchange',route);route();
 document.querySelector('.saut').addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();$('plan-'+a.dataset.p).scrollIntoView()}});

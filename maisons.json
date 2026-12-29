@@ -1,0 +1,1059 @@
+{
+ "date": "2026-12-29",
+ "credit": {
+  "duree": 20,
+  "taux": 3.8,
+  "assurance": 0.3,
+  "quand": "décembre 2026"
+ },
+ "maisons": [
+  {
+   "cle": "bergues",
+   "dossier": "",
+   "nom": "Bergues",
+   "adresse": "5 rue Anglaise, 59380 Bergues",
+   "sur": "probable",
+   "insee": "59067",
+   "parcelle": "AE 165",
+   "lat": 50.97011,
+   "lon": 2.431723,
+   "surface": 176,
+   "terrain": 264,
+   "classe": "B",
+   "dpe": "2559E2853852Z",
+   "dateDpe": "2025-09-10",
+   "image": "photos/facade.jpg",
+   "annonces": [
+    {
+     "qui": "Notaire",
+     "prix": 395000,
+     "net": 380000,
+     "s": 176,
+     "liens": [
+      [
+       "Leboncoin",
+       "https://www.leboncoin.fr/ad/ventes_immobilieres/3303741616"
+      ]
+     ],
+     "m2": 2244,
+     "ecart": -4,
+     "notaire": 29700,
+     "mois": 2829
+    },
+    {
+     "qui": "Laforêt",
+     "prix": 397000,
+     "net": 380000,
+     "s": 180,
+     "liens": [
+      [
+       "Laforêt",
+       "https://www.laforet.com/agence-immobiliere/dunkerque/acheter/bergues/maison-7-pieces-52425394"
+      ],
+      [
+       "Leboncoin",
+       "https://www.leboncoin.fr/ad/ventes_immobilieres/3111472359"
+      ]
+     ],
+     "m2": 2256,
+     "ecart": -4,
+     "notaire": 29700,
+     "mois": 2842
+    },
+    {
+     "qui": "Orpi",
+     "prix": 414750,
+     "net": 395000,
+     "s": 182,
+     "liens": [
+      [
+       "Leboncoin",
+       "https://www.leboncoin.fr/ad/ventes_immobilieres/3055023046"
+      ],
+      [
+       "Leboncoin, 2e annonce",
+       "https://www.leboncoin.fr/ad/ventes_immobilieres/3333277738"
+      ]
+     ],
+     "m2": 2357,
+     "ecart": 0,
+     "notaire": 30800,
+     "mois": 2961
+    }
+   ],
+   "energie": 1847,
+   "prix": {
+    "bas": 355000,
+    "milieu": 395000,
+    "haut": 445000,
+    "n": 38,
+    "du": "2023-03-03",
+    "au": "2025-12-23",
+    "deja": [],
+    "ventes": [
+     {
+      "adresse": "12 QUAI DES MACONS",
+      "commune": "Bergues",
+      "date": "2025-12-23",
+      "prix": 361000,
+      "s": 180,
+      "t": 169,
+      "dpe": "C",
+      "km": 0.1,
+      "ramene": 420000
+     },
+     {
+      "adresse": "2 ALL DE L ABBAYE",
+      "commune": "Bergues",
+      "date": "2025-03-19",
+      "prix": 355000,
+      "s": 194,
+      "t": 360,
+      "dpe": "C",
+      "km": 0.7,
+      "ramene": 360000
+     },
+     {
+      "adresse": "7 RUE DE LA PTE POSTE",
+      "commune": "Bergues",
+      "date": "2025-04-30",
+      "prix": 417000,
+      "s": 169,
+      "t": 266,
+      "dpe": "D",
+      "km": 0.3,
+      "ramene": 560000
+     },
+     {
+      "adresse": "47 RUE NATIONALE",
+      "commune": "Bergues",
+      "date": "2024-08-28",
+      "prix": 605000,
+      "s": 190,
+      "t": 404,
+      "dpe": "C",
+      "km": 0.1,
+      "ramene": 615000
+     },
+     {
+      "adresse": "23 RTE D HONDSCHOOTE",
+      "commune": "Hoymille",
+      "date": "2024-11-29",
+      "prix": 210000,
+      "s": 171,
+      "t": 267,
+      "dpe": null,
+      "km": 0.9,
+      "ramene": 215000
+     },
+     {
+      "adresse": "4 RUE DU GOUVERNEMENT",
+      "commune": "Bergues",
+      "date": "2025-09-10",
+      "prix": 418000,
+      "s": 154,
+      "t": 166,
+      "dpe": null,
+      "km": 0.3,
+      "ramene": 495000
+     },
+     {
+      "adresse": "24 RTE D HONDSCHOOTE",
+      "commune": "Hoymille",
+      "date": "2025-12-01",
+      "prix": 261740,
+      "s": 150,
+      "t": 267,
+      "dpe": null,
+      "km": 0.9,
+      "ramene": 300000
+     },
+     {
+      "adresse": "12 RUE DU TREFLE",
+      "commune": "Hoymille",
+      "date": "2025-04-02",
+      "prix": 413000,
+      "s": 149,
+      "t": 367,
+      "dpe": "A",
+      "km": 1.5,
+      "ramene": 405000
+     }
+    ]
+   },
+   "quartier": {
+    "m2": 1988,
+    "n": 42,
+    "rayon": 400,
+    "jusqu": "2025-12-23"
+   },
+   "travaux": {
+    "lignes": [
+     {
+      "libelle": "Murs",
+      "texte": "isolation insuffisante",
+      "perte": 17,
+      "alerte": true
+     },
+     {
+      "libelle": "Toiture",
+      "texte": "isolation très bonne",
+      "perte": 4,
+      "alerte": false
+     },
+     {
+      "libelle": "Sol",
+      "texte": "isolation insuffisante",
+      "perte": 7,
+      "alerte": true
+     },
+     {
+      "libelle": "Fenêtres",
+      "texte": "isolation moyenne",
+      "perte": 21,
+      "alerte": false
+     },
+     {
+      "libelle": "Chauffage",
+      "texte": "Pompe à chaleur air/eau installée après 2017",
+      "note": "8 ans au plus",
+      "alerte": false
+     },
+     {
+      "libelle": "Eau chaude",
+      "texte": "Ballon électrique à accumulation vertical",
+      "note": null,
+      "alerte": false
+     },
+     {
+      "libelle": "Ventilation",
+      "texte": "VMC simple flux autoréglable de 1982 à 2000",
+      "perte": 33,
+      "alerte": false
+     }
+    ],
+    "demandes": []
+   },
+   "risques": {
+    "lignes": [
+     {
+      "libelle": "Sol argileux",
+      "texte": "exposition forte : chercher des fissures en façade",
+      "alerte": true
+     },
+     {
+      "libelle": "Monument historique",
+      "texte": "travaux extérieurs soumis à l'avis de l'architecte des Bâtiments de France",
+      "alerte": false
+     },
+     {
+      "libelle": "Anciennes activités",
+      "texte": "8 anciens sites industriels ou artisanaux à moins de 100 m",
+      "alerte": false
+     },
+     {
+      "libelle": "Catastrophes reconnues",
+      "texte": "2 inondations (dernier cas 1999), 6 sécheresses (dernier cas 2022), 1 mouvement de terrain (1999)",
+      "alerte": false,
+      "commune": true
+     }
+    ],
+    "rien": [
+     "zones inondables",
+     "plans de prévention",
+     "mouvements de terrain",
+     "cavités",
+     "sites industriels",
+     "radon",
+     "séisme"
+    ],
+    "muets": []
+   },
+   "proximite": {
+    "lieux": [
+     {
+      "quoi": "École",
+      "nom": "École primaire privée Sainte-Thérèse",
+      "m": 180.78301972993935
+     },
+     {
+      "quoi": "Collège",
+      "nom": "Collège Saint-Winoc",
+      "m": 353.98980110380575
+     },
+     {
+      "quoi": "Boulangerie",
+      "nom": "Au Régal Flammand",
+      "m": 63.59058847351323
+     },
+     {
+      "quoi": "Supermarché",
+      "nom": "Lidl",
+      "m": 832.6617127836632
+     },
+     {
+      "quoi": "Pharmacie",
+      "nom": "Pharmacie Antoine Carton",
+      "m": 121.42451168501121
+     },
+     {
+      "quoi": "Arrêt de bus",
+      "nom": "Bergues – Centre",
+      "m": 18.92858458633411
+     },
+     {
+      "quoi": "Gare",
+      "nom": "Bergues",
+      "m": 444.538023497257
+     }
+    ],
+    "alertes": [
+     "Route passante à moins de 60 m"
+    ]
+   },
+   "localiser": "https://localiser.cosmics.fr/#bien=1&lieu=Bergues+%2859380%29&insee=59067&type=maison&surface=176&terrain=264&conso=B&prix=395000&prixNet=380000&dateDpe=2025-09-10"
+  },
+  {
+   "cle": "gravelines",
+   "dossier": "gravelines/",
+   "nom": "Gravelines",
+   "adresse": "34 rue de Dunkerque, 59820 Gravelines",
+   "sur": "probable",
+   "insee": "59273",
+   "parcelle": "AW 120",
+   "lat": 50.987954,
+   "lon": 2.129542,
+   "surface": 201.8,
+   "terrain": 247,
+   "classe": "A",
+   "dpe": "2659E2859864G",
+   "dateDpe": "2026-11-11",
+   "image": "photos/01.jpg",
+   "annonces": [
+    {
+     "qui": "Agence",
+     "prix": 390000,
+     "net": 390000,
+     "s": 201,
+     "liens": [
+      [
+       "SeLoger",
+       "https://www.seloger.com/annonce/achat/hauts-de-france/nord-59/gravelines-59820/26FWFA11PD6K"
+      ],
+      [
+       "Leboncoin",
+       "https://www.leboncoin.fr/ad/ventes_immobilieres/3335686873"
+      ]
+     ],
+     "m2": 1933,
+     "ecart": 2,
+     "notaire": 30400,
+     "mois": 2763
+    }
+   ],
+   "energie": 1374,
+   "prix": {
+    "bas": 290000,
+    "milieu": 385000,
+    "haut": 530000,
+    "n": 26,
+    "du": "2023-07-11",
+    "au": "2025-11-28",
+    "deja": [
+     {
+      "date": "2025-10-10",
+      "prix": 190300,
+      "s": 129
+     }
+    ],
+    "ventes": [
+     {
+      "adresse": "31 RUE AUPICK",
+      "commune": "Gravelines",
+      "date": "2023-08-08",
+      "prix": 351160,
+      "s": 185,
+      "t": 355,
+      "dpe": "D",
+      "km": 0.1,
+      "ramene": 540000
+     },
+     {
+      "adresse": "13 RUE DE LA REPUBLIQUE",
+      "commune": "Gravelines",
+      "date": "2025-03-31",
+      "prix": 200000,
+      "s": 160,
+      "t": 131,
+      "dpe": "D",
+      "km": 0.2,
+      "ramene": 385000
+     },
+     {
+      "adresse": "53 RUE DE L YSER",
+      "commune": "Grand-Fort-Philippe",
+      "date": "2025-04-23",
+      "prix": 210300,
+      "s": 154,
+      "t": 204,
+      "dpe": "C",
+      "km": 2.1,
+      "ramene": 355000
+     },
+     {
+      "adresse": "16 RUE DE DUNKERQUE",
+      "commune": "Bourbourg",
+      "date": "2024-07-24",
+      "prix": 210000,
+      "s": 205,
+      "t": 296,
+      "dpe": null,
+      "km": 6.5,
+      "ramene": 205000
+     },
+     {
+      "adresse": "6 AV DE LA MER",
+      "commune": "Gravelines",
+      "date": "2023-09-28",
+      "prix": 310000,
+      "s": 154,
+      "t": 176,
+      "dpe": "C",
+      "km": 2.2,
+      "ramene": 530000
+     },
+     {
+      "adresse": "25 AV DU GENERAL LECLERC",
+      "commune": "Bourbourg",
+      "date": "2024-12-16",
+      "prix": 250000,
+      "s": 167,
+      "t": 314,
+      "dpe": null,
+      "km": 6.1,
+      "ramene": 290000
+     },
+     {
+      "adresse": "350 RUE ROGER SALENGRO",
+      "commune": "Loon-Plage",
+      "date": "2025-09-22",
+      "prix": 250000,
+      "s": 191,
+      "t": 514,
+      "dpe": null,
+      "km": 6.5,
+      "ramene": 245000
+     },
+     {
+      "adresse": "13 RUE JEAN BART",
+      "commune": "Bourbourg",
+      "date": "2025-11-28",
+      "prix": 160000,
+      "s": 191,
+      "t": 324,
+      "dpe": "E",
+      "km": 6.5,
+      "ramene": 275000
+     }
+    ]
+   },
+   "quartier": {
+    "m2": 1800,
+    "n": 21,
+    "rayon": 400,
+    "jusqu": "2025-12-31"
+   },
+   "travaux": {
+    "lignes": [
+     {
+      "libelle": "Murs",
+      "texte": "isolation bonne",
+      "perte": 10,
+      "alerte": false
+     },
+     {
+      "libelle": "Toiture",
+      "texte": "isolation très bonne",
+      "perte": 4,
+      "alerte": false
+     },
+     {
+      "libelle": "Sol",
+      "texte": "isolation insuffisante",
+      "perte": 18,
+      "alerte": true
+     },
+     {
+      "libelle": "Fenêtres",
+      "texte": "isolation très bonne",
+      "perte": 22,
+      "alerte": false
+     },
+     {
+      "libelle": "Chauffage",
+      "texte": "Radiateur électrique",
+      "note": null,
+      "alerte": false
+     },
+     {
+      "libelle": "Eau chaude",
+      "texte": "Chauffe-eau thermodynamique sur air extrait après 2014",
+      "note": "11 ans au plus",
+      "alerte": false
+     },
+     {
+      "libelle": "Ventilation",
+      "texte": "VMC double flux individuelle avec échangeur à partir de 2013",
+      "perte": 31,
+      "alerte": false
+     }
+    ],
+    "demandes": []
+   },
+   "risques": {
+    "lignes": [
+     {
+      "libelle": "Monument historique",
+      "texte": "travaux extérieurs soumis à l'avis de l'architecte des Bâtiments de France",
+      "alerte": false
+     },
+     {
+      "libelle": "Anciennes activités",
+      "texte": "2 anciens sites industriels ou artisanaux à moins de 100 m",
+      "alerte": false
+     },
+     {
+      "libelle": "Site industriel",
+      "texte": "1 à moins de 500 m, situé à 350 m",
+      "alerte": false
+     },
+     {
+      "libelle": "Catastrophes reconnues",
+      "texte": "4 inondations (dernier cas 2023), 2 sécheresses (dernier cas 1996), 1 mouvement de terrain (1999)",
+      "alerte": false,
+      "commune": true
+     }
+    ],
+    "rien": [
+     "zones inondables",
+     "plans de prévention",
+     "sols argileux",
+     "mouvements de terrain",
+     "cavités",
+     "radon",
+     "séisme"
+    ],
+    "muets": []
+   },
+   "proximite": {
+    "lieux": [
+     {
+      "quoi": "École",
+      "nom": "Groupe scolaire public Lamartine-Vendiesse",
+      "m": 137.10578061759017
+     },
+     {
+      "quoi": "Collège",
+      "nom": "Collège privé Saint-Joseph",
+      "m": 303.8903667122274
+     },
+     {
+      "quoi": "Boulangerie",
+      "nom": "De Farine et d’Eau Fraîche",
+      "m": 41.37323238294147
+     },
+     {
+      "quoi": "Supermarché",
+      "nom": "Spar",
+      "m": 258.3001521614785
+     },
+     {
+      "quoi": "Pharmacie",
+      "nom": "Pharmacie du Centre",
+      "m": 395.34119136120984
+     },
+     {
+      "quoi": "Arrêt de bus",
+      "nom": "Léon Jouhaux",
+      "m": 347.84697296510524
+     },
+     {
+      "quoi": "Gare",
+      "nom": "Gravelines",
+      "m": 1111.8019607045242
+     }
+    ],
+    "alertes": []
+   },
+   "localiser": "https://localiser.cosmics.fr/#bien=1&lieu=Gravelines+%2859820%29&insee=59273&type=maison&surface=201.8&terrain=247&conso=A&prix=390000&dateDpe=2026-11-11"
+  },
+  {
+   "cle": "wormhout",
+   "dossier": "wormhout/",
+   "nom": "Wormhout",
+   "adresse": "28 place du Général de Gaulle, 59470 Wormhout",
+   "sur": "à confirmer",
+   "insee": "59663",
+   "parcelle": "AH 366",
+   "lat": 50.881941,
+   "lon": 2.469109,
+   "surface": 235,
+   "terrain": 279,
+   "classe": "C",
+   "dpe": null,
+   "image": "photos/01.jpg",
+   "annonces": [
+    {
+     "qui": "Immo du Houtland",
+     "prix": 332000,
+     "net": 320000,
+     "s": 235,
+     "liens": [
+      [
+       "Fiche de l'agence",
+       "https://www.immoduhoutland.com/vente/1-wormhout/maison/840-superbe-loft-au-coeur-du-centre-ville"
+      ],
+      [
+       "SeLoger",
+       "https://www.seloger.com/annonce/achat/hauts-de-france/nord-59/wormhout-59470/26S3E9Q7GSND"
+      ]
+     ],
+     "m2": 1413,
+     "ecart": 31,
+     "notaire": 25300,
+     "mois": 2251
+    }
+   ],
+   "energie": null,
+   "prix": {
+    "bas": 245000,
+    "milieu": 245000,
+    "haut": 305000,
+    "n": 5,
+    "du": "2023-02-06",
+    "au": "2025-12-24",
+    "deja": [],
+    "ventes": [
+     {
+      "adresse": "4 RTE DE BOLLEZEELE",
+      "commune": "Zegerscappel",
+      "date": "2024-12-13",
+      "prix": 195000,
+      "s": 180,
+      "t": 337,
+      "dpe": "C",
+      "km": 6,
+      "ramene": 245000
+     },
+     {
+      "adresse": "24 RUE DU CONTOUR DE L'EGLISE",
+      "commune": "West-Cappel",
+      "date": "2024-12-04",
+      "prix": 216000,
+      "s": 195,
+      "t": 436,
+      "dpe": null,
+      "km": 5.7,
+      "ramene": 245000
+     },
+     {
+      "adresse": "1474 RTE DE STEENVOORDE",
+      "commune": "Oudezeele",
+      "date": "2023-07-12",
+      "prix": 220000,
+      "s": 209,
+      "t": 406,
+      "dpe": "E",
+      "km": 6.3,
+      "ramene": 305000
+     },
+     {
+      "adresse": "130 RUE DES JACINTHES",
+      "commune": "Herzeele",
+      "date": "2025-12-24",
+      "prix": 346000,
+      "s": 178,
+      "t": 691,
+      "dpe": "B",
+      "km": 4.5,
+      "ramene": 355000
+     },
+     {
+      "adresse": "1651 RTE DE STEENVOORDE",
+      "commune": "Oudezeele",
+      "date": "2023-02-06",
+      "prix": 315250,
+      "s": 180,
+      "t": 897,
+      "dpe": null,
+      "km": 6.5,
+      "ramene": 355000
+     }
+    ]
+   },
+   "quartier": {
+    "m2": 1742,
+    "n": 19,
+    "rayon": 400,
+    "jusqu": "2025-12-31"
+   },
+   "travaux": null,
+   "risques": {
+    "lignes": [
+     {
+      "libelle": "Plan de prévention",
+      "texte": "parcelle dans le périmètre (inondation) : demander en mairie la zone et ses règles",
+      "alerte": true
+     },
+     {
+      "libelle": "Sol argileux",
+      "texte": "exposition forte : chercher des fissures en façade",
+      "alerte": true
+     },
+     {
+      "libelle": "Monument historique",
+      "texte": "travaux extérieurs soumis à l'avis de l'architecte des Bâtiments de France",
+      "alerte": false
+     },
+     {
+      "libelle": "Anciennes activités",
+      "texte": "1 ancien site industriel ou artisanal à moins de 100 m",
+      "alerte": false
+     },
+     {
+      "libelle": "Catastrophes reconnues",
+      "texte": "13 inondations (dernier cas 2023), 11 sécheresses (dernier cas 2025), 1 mouvement de terrain (1999)",
+      "alerte": false,
+      "commune": true
+     }
+    ],
+    "rien": [
+     "zones inondables",
+     "mouvements de terrain",
+     "cavités",
+     "sites industriels",
+     "radon",
+     "séisme"
+    ],
+    "muets": []
+   },
+   "proximite": {
+    "lieux": [
+     {
+      "quoi": "École",
+      "nom": "École primaire privée Sainte-Union Coeur de Flandre",
+      "m": 182.9766805187643
+     },
+     {
+      "quoi": "Collège",
+      "nom": "Collège du Houtland",
+      "m": 419.6869016501806
+     },
+     {
+      "quoi": "Boulangerie",
+      "nom": "Boulangerie Acket Jean-François",
+      "m": 84.89511609223045
+     },
+     {
+      "quoi": "Supermarché",
+      "nom": "Super U",
+      "m": 1160.0153610692344
+     },
+     {
+      "quoi": "Pharmacie",
+      "nom": "Pharmacie Stevenoot",
+      "m": 83.59224704011832
+     },
+     {
+      "quoi": "Arrêt de bus",
+      "nom": "Wormhout – Place de la Poste",
+      "m": 62.74417513972858
+     },
+     {
+      "quoi": "Gare",
+      "nom": "Esquelbecq",
+      "m": 4095.8469044283956
+     }
+    ],
+    "alertes": []
+   },
+   "localiser": "https://localiser.cosmics.fr/#bien=1&lieu=Wormhout+%2859470%29&insee=59663&type=maison&surface=235&terrain=279&conso=C&prix=332000&prixNet=320000"
+  },
+  {
+   "cle": "dunkerque",
+   "dossier": "dunkerque/",
+   "nom": "Dunkerque",
+   "adresse": "45 rue Bir Hakeim, 59240 Dunkerque",
+   "sur": "confirmée",
+   "insee": "59183",
+   "parcelle": "BR 228",
+   "lat": 51.048682,
+   "lon": 2.400427,
+   "surface": 118.4,
+   "terrain": 98,
+   "classe": "C",
+   "dpe": "2659E2099371N",
+   "dateDpe": "2026-08-07",
+   "image": "photos/01.jpg",
+   "annonces": [
+    {
+     "qui": "Particulier",
+     "prix": 369000,
+     "net": 369000,
+     "s": 125,
+     "liens": [
+      [
+       "Leboncoin",
+       "https://www.leboncoin.fr/ad/ventes_immobilieres/3308614800"
+      ]
+     ],
+     "m2": 3117,
+     "ecart": 23,
+     "notaire": 28900,
+     "mois": 2648
+    },
+    {
+     "qui": "Inovimo",
+     "prix": 379000,
+     "net": 365000,
+     "s": 125,
+     "liens": [
+      [
+       "Fiche de l'agence",
+       "https://www.inovimo.fr/vente/maison-ancienne-6-pieces-dunkerque-59240,VM2161"
+      ],
+      [
+       "Leboncoin",
+       "https://www.leboncoin.fr/ad/ventes_immobilieres/3246349351"
+      ]
+     ],
+     "m2": 3201,
+     "ecart": 22,
+     "notaire": 28600,
+     "mois": 2709
+    }
+   ],
+   "energie": 1698,
+   "prix": {
+    "bas": 255000,
+    "milieu": 300000,
+    "haut": 385000,
+    "n": 39,
+    "du": "2024-07-04",
+    "au": "2025-12-30",
+    "deja": [],
+    "ventes": [
+     {
+      "adresse": "162 RUE DES POILUS",
+      "commune": "Dunkerque",
+      "date": "2025-09-22",
+      "prix": 344000,
+      "s": 135,
+      "t": 124,
+      "dpe": "C",
+      "km": 0.1,
+      "ramene": 300000
+     },
+     {
+      "adresse": "11 RUE PASTEUR",
+      "commune": "Dunkerque",
+      "date": "2024-11-14",
+      "prix": 390000,
+      "s": 117,
+      "t": 126,
+      "dpe": "C",
+      "km": 0.2,
+      "ramene": 385000
+     },
+     {
+      "adresse": "91 RUE PASTEUR",
+      "commune": "Dunkerque",
+      "date": "2025-04-24",
+      "prix": 375000,
+      "s": 102,
+      "t": 131,
+      "dpe": "C",
+      "km": 0.2,
+      "ramene": 420000
+     },
+     {
+      "adresse": "296 RUE ARAGO",
+      "commune": "Dunkerque",
+      "date": "2024-07-04",
+      "prix": 272558,
+      "s": 116,
+      "t": 121,
+      "dpe": "C",
+      "km": 0.6,
+      "ramene": 275000
+     },
+     {
+      "adresse": "143 RUE DE L HOTEL DE VILLE",
+      "commune": "Dunkerque",
+      "date": "2024-08-16",
+      "prix": 335000,
+      "s": 133,
+      "t": 119,
+      "dpe": "C",
+      "km": 0.2,
+      "ramene": 295000
+     },
+     {
+      "adresse": "46 RUE DU GENERAL HOCHE",
+      "commune": "Dunkerque",
+      "date": "2025-03-31",
+      "prix": 379000,
+      "s": 111,
+      "t": 92,
+      "dpe": "D",
+      "km": 0.2,
+      "ramene": 460000
+     },
+     {
+      "adresse": "21 RUE FLOQUET",
+      "commune": "Dunkerque",
+      "date": "2025-02-24",
+      "prix": 295000,
+      "s": 116,
+      "t": 118,
+      "dpe": "D",
+      "km": 0.7,
+      "ramene": 335000
+     },
+     {
+      "adresse": "122 AV G C LURAT",
+      "commune": "Dunkerque",
+      "date": "2025-12-08",
+      "prix": 252500,
+      "s": 118,
+      "t": 144,
+      "dpe": "D",
+      "km": 1.6,
+      "ramene": 280000
+     }
+    ]
+   },
+   "quartier": {
+    "m2": 3031,
+    "n": 72,
+    "rayon": 400,
+    "jusqu": "2025-12-31"
+   },
+   "travaux": {
+    "lignes": [
+     {
+      "libelle": "Murs",
+      "texte": "isolation insuffisante",
+      "perte": 19,
+      "alerte": true
+     },
+     {
+      "libelle": "Toiture",
+      "texte": "isolation insuffisante",
+      "perte": 14,
+      "alerte": true
+     },
+     {
+      "libelle": "Sol",
+      "texte": "isolation insuffisante",
+      "perte": 8,
+      "alerte": true
+     },
+     {
+      "libelle": "Fenêtres",
+      "texte": "isolation bonne",
+      "perte": 14,
+      "alerte": false
+     },
+     {
+      "libelle": "Chauffage",
+      "texte": "Chaudière gaz à condensation après 2015",
+      "note": "10 ans au plus",
+      "alerte": false
+     },
+     {
+      "libelle": "Eau chaude",
+      "texte": "Ballon électrique à accumulation vertical",
+      "note": null,
+      "alerte": false
+     },
+     {
+      "libelle": "Ventilation",
+      "texte": "aucune, par les fenêtres seulement",
+      "perte": 38,
+      "alerte": true
+     }
+    ],
+    "demandes": []
+   },
+   "risques": {
+    "lignes": [
+     {
+      "libelle": "Monument historique",
+      "texte": "travaux extérieurs soumis à l'avis de l'architecte des Bâtiments de France",
+      "alerte": false
+     },
+     {
+      "libelle": "Catastrophes reconnues",
+      "texte": "10 inondations (dernier cas 2005), 15 sécheresses (dernier cas 2022), 1 mouvement de terrain (1999)",
+      "alerte": false,
+      "commune": true
+     }
+    ],
+    "rien": [
+     "zones inondables",
+     "plans de prévention",
+     "sols argileux",
+     "mouvements de terrain",
+     "cavités",
+     "sols pollués",
+     "sites industriels",
+     "radon",
+     "séisme"
+    ],
+    "muets": []
+   },
+   "proximite": {
+    "lieux": [
+     {
+      "quoi": "École",
+      "nom": "École primaire privée Sainte-Claire d'Assise",
+      "m": 146.08410713003346
+     },
+     {
+      "quoi": "Collège",
+      "nom": "Collège Fénelon",
+      "m": 1035.8833618004055
+     },
+     {
+      "quoi": "Boulangerie",
+      "nom": "Boulangerie Devulder",
+      "m": 10.381743397862962
+     },
+     {
+      "quoi": "Supermarché",
+      "nom": "Carrefour Market",
+      "m": 696.5208546415681
+     },
+     {
+      "quoi": "Pharmacie",
+      "nom": "Pharmacie Kleber",
+      "m": 46.722416674802524
+     },
+     {
+      "quoi": "Arrêt de bus",
+      "nom": "Avenue Kléber",
+      "m": 76.34762517403014
+     },
+     {
+      "quoi": "Gare",
+      "nom": "Dunkerque",
+      "m": 3018.633094672202
+     }
+    ],
+    "alertes": []
+   },
+   "localiser": "https://localiser.cosmics.fr/#bien=1&lieu=Dunkerque+%2859240%29&insee=59183&type=maison&surface=118.4&terrain=98&conso=C&prix=369000&dateDpe=2026-08-07"
+  }
+ ]
+}
