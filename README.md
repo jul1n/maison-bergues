@@ -4,7 +4,7 @@ Le sélecteur en haut de page passe d'une maison à l'autre en gardant le même 
 
 Le site est publié sur https://2003.cosmics.fr/maquettes/ ; l'ancienne adresse GitHub Pages y renvoie, vers la même page et le même onglet. Il est relié à la liste des maisons en vente (bouton ☰).
 
-Onglet « Prix » : `js/prix.js` lit `maisons.json` (annonces, position exacte, estimation, ventes voisines, isolation, risques, commodités). Ce fichier est calculé avec l'outil localiser.cosmics.fr ; il est refait à chaque publication sur 2003.cosmics.fr. Sources : ventes DVF, DPE de l'Ademe, Géorisques, Géoportail de l'urbanisme, OpenStreetMap (ODbL).
+Onglet « Prix » : `js/prix.js` lit `maisons.json` (annonces, position exacte, isolation, risques, commodités ; l'estimation est réservée et ne figure que chiffrée sur 2003.cosmics.fr). Ce fichier est calculé avec l'outil localiser.cosmics.fr ; il est refait à chaque publication sur 2003.cosmics.fr. Sources : ventes DVF, DPE de l'Ademe, Géorisques, Géoportail de l'urbanisme, OpenStreetMap (ODbL).
 
 ## Bergues
 
