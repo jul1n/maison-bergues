@@ -712,6 +712,162 @@
    ],
    "energie": 3695,
    "localiser": "https://localiser.cosmics.fr/#bien=1&lieu=Dunkerque+%2859240%29&insee=59183&type=maison&surface=131&terrain=90&conso=D&prix=395000"
+  },
+  {
+   "cle": "kleber",
+   "dossier": "kleber/",
+   "nom": "Avenue Kléber",
+   "adresse": "39 avenue Kléber, 59240 Dunkerque",
+   "sur": "confirmée",
+   "insee": "59183",
+   "parcelle": "BR 59",
+   "lat": 51.04832,
+   "lon": 2.39742,
+   "surface": 150,
+   "terrain": 129,
+   "classe": "D",
+   "dpe": "2259E2011298Y",
+   "dateDpe": "2022-09-06",
+   "image": "photos/04.jpg",
+   "annonces": [
+    {
+     "qui": "Inovimo",
+     "prix": 440000,
+     "net": 425000,
+     "s": 150,
+     "liens": [
+      [
+       "Leboncoin",
+       "https://www.leboncoin.fr/ad/ventes_immobilieres/3297008760"
+      ]
+     ],
+     "m2": 2933,
+     "notaire": 33000,
+     "mois": 3163
+    }
+   ],
+   "energie": 2198,
+   "quartier": {
+    "m2": 2945,
+    "n": 72,
+    "rayon": 400,
+    "jusqu": "2025-12-31"
+   },
+   "travaux": {
+    "lignes": [
+     {
+      "libelle": "Murs",
+      "texte": "isolation moyenne",
+      "perte": 10,
+      "alerte": false
+     },
+     {
+      "libelle": "Toiture",
+      "texte": "isolation insuffisante",
+      "perte": 12,
+      "alerte": true
+     },
+     {
+      "libelle": "Sol",
+      "texte": "isolation insuffisante",
+      "perte": 6,
+      "alerte": true
+     },
+     {
+      "libelle": "Fenêtres",
+      "texte": "isolation insuffisante",
+      "perte": 33,
+      "alerte": true
+     },
+     {
+      "libelle": "Chauffage",
+      "texte": "Chaudière gaz standard 2001-2015",
+      "note": "entre 11 et 25 ans",
+      "alerte": false
+     },
+     {
+      "libelle": "Ventilation",
+      "texte": "Ventilation par entrées d'air hautes et basses",
+      "perte": 35,
+      "alerte": false
+     }
+    ],
+    "demandes": [
+     "Âge exact du chauffage, avec le dernier entretien."
+    ]
+   },
+   "risques": {
+    "lignes": [
+     {
+      "libelle": "Monument historique",
+      "texte": "travaux extérieurs soumis à l'avis de l'architecte des Bâtiments de France",
+      "alerte": false
+     },
+     {
+      "libelle": "Anciennes activités",
+      "texte": "2 anciens sites industriels ou artisanaux à moins de 100 m",
+      "alerte": false
+     },
+     {
+      "libelle": "Catastrophes reconnues",
+      "texte": "10 inondations (dernier cas 2005), 15 sécheresses (dernier cas 2022), 1 mouvement de terrain (1999)",
+      "alerte": false,
+      "commune": true
+     }
+    ],
+    "rien": [
+     "zones inondables",
+     "plans de prévention",
+     "sols argileux",
+     "mouvements de terrain",
+     "cavités",
+     "sites industriels",
+     "radon",
+     "séisme"
+    ],
+    "muets": []
+   },
+   "proximite": {
+    "lieux": [
+     {
+      "quoi": "École",
+      "nom": "École primaire privée Sainte-Claire d'Assise",
+      "m": 112.32721950400135
+     },
+     {
+      "quoi": "Collège",
+      "nom": "Collège Fénelon",
+      "m": 828.3199211031699
+     },
+     {
+      "quoi": "Boulangerie",
+      "nom": "À l'Épi doré",
+      "m": 139.35487587613366
+     },
+     {
+      "quoi": "Supermarché",
+      "nom": "Carrefour Market",
+      "m": 907.5328441498016
+     },
+     {
+      "quoi": "Pharmacie",
+      "nom": "Pharmacie Kleber",
+      "m": 167.6055108953689
+     },
+     {
+      "quoi": "Arrêt de bus",
+      "nom": "Avenue Kléber",
+      "m": 90.90783728461766
+     },
+     {
+      "quoi": "Gare",
+      "nom": "Dunkerque",
+      "m": 2838.1787165084925
+     }
+    ],
+    "alertes": []
+   },
+   "localiser": "https://localiser.cosmics.fr/#bien=1&lieu=Dunkerque+%2859240%29&insee=59183&type=maison&surface=150&terrain=129&conso=D&prix=440000&prixNet=425000&dateDpe=2022-09-06"
   }
  ]
 }

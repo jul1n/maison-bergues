@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><script>if(/github\.io$/.test(location.hostname))location.replace('https://2003.cosmics.fr/maquettes/'+location.pathname.replace(/^\/maison-bergues\/?/,'')+location.search+location.hash)</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maison de l'avenue Kléber en 3D</title>
+<meta name="description" content="Visite 3D d'une maison malouine de 1930 à vendre avenue Kléber, à Dunkerque : on tourne autour, on entre dans chaque pièce, on monte sur la terrasse du toit, on compare les photos et la maquette. Avec des plans cotés, les faits de l'annonce et les points à vérifier en visite.">
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1816);--ink:light-dark(#1f1b18,#f5eeee);--mut:light-dark(#5f554e,#b8aca3);--acc:light-dark(#8a3b12,#f0a678);--on:light-dark(#fff,#2c1204);--line:light-dark(#ddd5cd,#40372f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+body.v3{overflow:hidden;background:#c3d3e2}body:not(.v3) .d3{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+canvas{position:fixed;left:0;top:52px;width:100%;display:block;touch-action:none;outline-offset:-3px}
+#bar{position:fixed;z-index:5;inset:0 0 auto;height:52px;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:4px;padding:0 8px}#bar b{padding:0 10px;font-weight:650;white-space:nowrap}#bar a{color:var(--ink);text-decoration:none;min-height:44px;display:flex;align-items:center;padding:0 12px;border-radius:5px;white-space:nowrap}#bar a[aria-current]{background:var(--acc);color:var(--on)}#bar a:focus-visible,main a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(max-width:560px){#bar b{display:none}#bar a{flex:1;justify-content:center;padding:0 6px}}
+header{position:fixed;left:12px;top:64px;background:var(--bg);padding:8px 12px;border-radius:6px;max-width:min(330px,calc(100% - 24px))}
+#tip{margin-top:6px!important}header p{margin:0;font-size:14px;color:var(--mut)}
+#lb{position:fixed;inset:52px 0 0;pointer-events:none;overflow:hidden}
+#lb b{position:absolute;left:0;top:0;background:var(--bg);color:var(--ink);font-weight:600;font-size:13px;line-height:1.2;padding:4px 7px;border-radius:4px;white-space:nowrap;text-align:center}
+#lb b span{display:block;font-weight:400;color:var(--mut)}
+footer{position:fixed;left:0;right:0;bottom:0;background:var(--bg);padding:8px 0 10px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:0 12px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav+nav{margin-top:6px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:5px;flex:none;cursor:pointer;touch-action:manipulation}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}button:focus-visible,canvas:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#mv{position:fixed;right:12px;bottom:128px;display:grid;gap:6px}#mv button{width:56px;height:56px;padding:0;background:var(--bg)}#mv svg{width:24px;display:block;margin:auto;pointer-events:none}
+[hidden]{display:none!important}
+#wait{position:fixed;inset:0;display:grid;place-content:center;gap:10px;background:#c3d3e2;color:#1f1b18;text-align:center}#wait i{display:block;width:220px;height:6px;background:#9fb4c8}#wait i u{display:block;height:100%;width:0;background:#8a3b12}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;600;650&display=swap">
+<style>
+:root{--hb:52px}#bar{height:var(--hb)}canvas#c{top:var(--hb)}header.d3{top:calc(var(--hb) + 12px)}#lb{inset:var(--hb) 0 0}main{padding-top:var(--hb)!important}html{scroll-padding-top:calc(var(--hb) + 12px)}
+#lieu{padding:0;display:flex;align-items:center;gap:0;margin-right:10px;border:1px solid var(--line);border-radius:6px;overflow:auto hidden;scrollbar-width:none;flex:none}#lieu::-webkit-scrollbar{display:none}#bar #lieu a{min-height:36px;border-radius:0;padding:0 14px;font-weight:650;flex:1 0 auto;justify-content:center}#bar #lieu a[aria-current]{background:var(--ink);color:var(--bg)}#onglets{display:flex;gap:4px}
+@media(max-width:1200px){:root{--hb:100px}#bar{flex-direction:column;align-items:stretch;justify-content:center;gap:4px;padding:4px 8px}#lieu{margin:0}#bar #lieu a{min-height:42px}#onglets a{flex:1;justify-content:center;padding:0 6px}}
+#lieu a+a{border-left:1px solid var(--line)}#bar #lieu a:focus-visible{outline-offset:-3px}
+</style>
+</head><body>
+<div id="bar"><nav id="lieu" aria-label="Choisir la maison"><a href="https://2003.cosmics.fr/" aria-label="Toutes les maisons en vente" title="Toutes les maisons en vente"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></a><a href="../" data-lieu>Bergues</a><a href="../gravelines/" data-lieu>Gravelines</a><a href="../wormhout/" data-lieu>Wormhout</a><a href="../dunkerque/" data-lieu>Dunkerque</a><a href="../poilus/" data-lieu>Poilus</a><a href="./" data-lieu aria-current=page>Kléber</a><a href="../b10/">B10</a></nav><div id="onglets"><a href="#visite">3D</a><a href="#photos">Photos</a><a href="#projet">Avis</a><a href="#plans">Plans</a><a href="#carte">Carte</a><a href="#prix">Prix</a></div></div>
+<canvas class="d3" id="c" tabindex="0" aria-label="Maquette 3D de la maison"></canvas><div class="d3" id="lb"></div>
+<header class="d3"><div id="etat"></div><p id="tip"></p><p id="allege" hidden>Affichage allégé : l'accélération graphique de ce navigateur est coupée.</p></header>
+<div class="d3" id="mv" hidden><button id="fw" aria-label="Avancer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 20V5M5 11l7-7 7 7"/></svg></button><button id="bk" aria-label="Reculer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 4v15M5 13l7 7 7-7"/></svg></button></div>
+<footer class="d3"><nav id="vues" aria-label="Vues d'ensemble"></nav><nav id="pieces" aria-label="Entrer dans une pièce"></nav></footer>
+<div class="d3" id="wait"><span id="wt">Chargement de la maison</span><i><u id="wb"></u></i></div>
+
+
+
+<main id="photos" hidden>
+<style>dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#141012;color:#fff}dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}dialog img{width:100%;height:100%;object-fit:contain}#vb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px}@media(max-width:560px){#vb p{flex-basis:100%!important}}#vb p{flex:1 1 200px;margin:0;font-size:15px;line-height:1.3}.vb2{display:flex;gap:8px;align-items:center;padding:10px 12px}.vb2 p{flex:1;margin:0;font-size:15px}#vb button,.vb2 button{color:#fff;border-color:#6d5a60}
+</style>
+<style>#gal{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:32px 24px}#gal .pair{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}#gal li{display:flex;flex-direction:column;align-items:flex-start}#gal .pair button{all:unset;cursor:zoom-in;display:block;width:100%}#gal .pair button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}#gal img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--line)}#gal .pair.po img{aspect-ratio:3/4}#gal .pair span{display:block;font-size:14px;color:var(--mut);padding-top:4px}#gal b{display:block;font-weight:650;font-size:17px;padding-top:8px}#gal p{font-size:15px;margin:2px 0 10px;color:var(--mut)}</style>
+<section style="padding-bottom:48px"><h1>La maison en 15 photos</h1><p style="margin-top:12px">Photos de l'annonce, chacune à côté de la même vue dans la maquette 3D. Touchez une image pour l'agrandir. Elles viennent de <a style="color:var(--acc)" href="https://www.leboncoin.fr/ad/ventes_immobilieres/3297008760">l'annonce sur Leboncoin</a>.</p><ul id="gal"></ul>
+<h2 style="margin-top:40px">Ce que les photos ne montrent pas</h2><p>La façade, la terrasse du toit, la salle d'eau, les WC, le palier du 2e étage et la cave. La façade et la terrasse sont modelées d'après la vidéo de l'annonce. La salle d'eau et le palier sont supposés. Les WC du rez-de-chaussée et la cave ne sont pas modélisés.</p></section>
+<script type="application/json" id="phd">[["01", "Salon et salle à manger", "Vue depuis la rue vers le jardin. Une grande ouverture sans porte relie les deux pièces.", 0], ["02", "Cuisine", "Une pièce longue, avec des meubles des deux côtés et des solives apparentes. La baie du fond donne sur le jardin.", 0], ["03", "Chambre 1, côté rue", "Elle prend toute la largeur de la maison. Les fenêtres sont à gauche, au sud.", 0], ["04", "Salon, vers la rue", "La grande fenêtre à petits carreaux donne sur l'avenue, au sud.", 0], ["05", "Couloir, vers l'entrée", "L'escalier monte à gauche. À droite, la porte de la salle à manger.", 0], ["06", "Chambre 2, côté jardin", "Une grande porte-fenêtre en bois avec un garde-corps à balustres.", 0], ["07", "Couloir de l'aile", "Au 1er étage, il mène à la salle de bains. Fenêtre sur le jardin à gauche, portes à droite.", 0], ["08", "Palier du 1er étage", "L'escalier vers les combles. La porte brune, quelques marches plus bas, ouvre sur l'aile.", 0], ["09", "Salle de bains, meuble double", "Une baignoire, un meuble à deux vasques et la porte du couloir.", 0], ["10", "Salle de bains, baignoire", "Le sol mêle parquet et carreaux à motifs. Sèche-serviettes au mur.", 0], ["11", "Escalier, vers les combles", "Bas de mur bleu-vert et rampe en bois. Le palier du 2e étage est en haut à droite.", 0], ["12", "Chambre 3, sous le toit", "Une seule grande pièce, avec une fenêtre de toit côté rue et un conduit en brique peinte.", 0], ["13", "Jardin, vers le fond", "Une bande de gravier le long de l'aile. La cuisine s'ouvre à droite.", 1], ["14", "Fond du jardin, vers l'est", "Un coin repas sur des dalles de bois, entre des murs de brique.", 0], ["15", "Fond du jardin, vers l'ouest", "Les plantations suivent le mur. L'angle de l'aile est à gauche.", 0]]</script>
+<dialog id="vis" aria-label="Image agrandie"><img id="vi" alt=""><div id="vb"><p id="vt"></p><button id="vp">Précédente</button><button id="vn">Suivante</button><button id="vx">Fermer</button></div></dialog>
+</main>
+<main id="projet" hidden>
+<style>.phero{background:#e9d9cb;color:#231a14}.phero>div{max-width:1240px;margin:0 auto;padding:32px 16px 26px}.phero p{font-size:17px;margin:12px 0 0}
+.pts{list-style:none;counter-reset:n;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px 28px}.pts li{counter-increment:n;padding-left:42px;position:relative}.pts li::before{content:counter(n);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:#8a3b12;color:#fff;font-weight:650;display:grid;place-content:center}.pts b{display:block;font-weight:650}
+.kf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(46%,170px),1fr));gap:18px 26px;margin-top:24px}.kf b{display:block;font-size:clamp(26px,4.5vw,38px);line-height:1.05;font-weight:650}.kf span{font-size:15px}.pc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px 40px}.pc ul{padding-left:20px;margin:6px 0 0}.pc li{margin-bottom:9px;max-width:60ch}</style>
+<div class="phero"><div><h1>Trois chambres, un jardin et une terrasse sur le toit</h1><p>Une maison malouine de 1930, sur trois niveaux et une cave. Le salon, la salle à manger et la cuisine vont de l'avenue au jardin. Une aile de deux niveaux prolonge la maison vers l'arrière.</p>
+<div class="kf"><div><b>440 000 €</b><span>demandés dans l'annonce</span></div><div><b>150 m²</b><span>annoncés, sur un terrain de 129 m²</span></div><div><b>3 chambres</b><span>dont une de 34 m² sous les combles, selon l'annonce</span></div><div><b>DPE D</b><span>chauffage par une chaudière à gaz</span></div></div></div></div>
+<section><div class="pc"><div><h2>Ce qui plaît</h2><ul><li>Salon et salle à manger ouverts l'un sur l'autre, avec une grande fenêtre au sud.</li><li>Deux grandes chambres au 1er étage, une troisième sous les combles.</li><li>Les combles peuvent être divisés en deux chambres, selon l'annonce.</li><li>Une salle de bains et une salle de douche.</li><li>Deux extérieurs : le jardin et la terrasse sur le toit de l'aile.</li><li>Une cave avec une buanderie.</li><li>Du caractère : parquets, balustres, fenêtres à petits carreaux, rampe en bois.</li><li>La plage et la place Turenne à moins de 300 m à vol d'oiseau.</li></ul></div>
+<div><h2>Ce qui compte au quotidien</h2><ul><li>La salle de bains est dans l'aile : depuis les chambres, on descend quelques marches puis on en remonte trois.</li><li>La chambre des combles est un étage au-dessus de la salle de bains.</li><li>On va au jardin par la cuisine ou la salle à manger. Un escalier métallique en colimaçon mène du jardin à la terrasse.</li><li>Le jardin est au nord, étroit et entre de hauts murs : le soleil direct est à vérifier.</li><li>La chaudière à gaz date de 2001 à 2015.</li><li>Pas de garage en façade.</li></ul></div></div></section>
+<section><h2>Ce qui est sûr, ce qui est supposé</h2><div class="pc"><div><h3>Sûr</h3><ul><li>L'adresse : le numéro 39 se lit sur la façade dans la vidéo de l'annonce.</li><li>La parcelle BR 59, de 129 m² comme dans l'annonce, et le corps principal de la maison, relevés sur le cadastre.</li><li>Les pièces visibles sur les 15 photos : place, ouvertures principales et meubles.</li><li>L'escalier métallique extérieur, visible sur les photos, qui monte du jardin à la terrasse.</li></ul></div><div><h3>Supposé</h3><ul><li>Les cotes intérieures, les hauteurs sous plafond et les pentes du toit, estimées d'après les photos.</li><li>La longueur de l'aile : estimée d'après les photos, sans plan pour la confirmer.</li><li>La salle d'eau, son WC et le dressing de l'aile : aucune photo.</li><li>La porte entre la chambre 2 et le palier.</li><li>L'accès intérieur à la terrasse : place et hauteur de la porte. Il ne reste que 1,72 m de passage sous le toit de la maquette.</li></ul><h3>Absent de la maquette</h3><ul><li>Les WC du rez-de-chaussée : l'annonce les cite, mais leur place est inconnue.</li><li>La cave et la buanderie, faute de photo.</li></ul></div></div></section>
+<section><h2>À vérifier en visite</h2><ol class="pts"><li><b>La terrasse du toit</b>Accès depuis l'intérieur, état de l'escalier métallique, étanchéité, évacuation de l'eau, garde-corps, hauteur de la porte et autorisation de travaux.</li><li><b>Les combles</b>Surface au-dessus de 1,80 m. Pour faire deux chambres, il faut une fenêtre et un accès pour chacune.</li><li><b>La cave</b>Hauteur, accès, aération de la buanderie et traces d'humidité.</li><li><b>La chaudière</b>Année exacte, dernier entretien et production d'eau chaude.</li><li><b>Les fenêtres</b>Simple ou double vitrage, état du bois et des petits carreaux.</li><li><b>L'isolation</b>Ce qui a été fait sur les murs, le toit et le sol, avec les factures.</li><li><b>Les WC et la salle de douche</b>Place, taille et aération : aucune photo ne les montre.</li><li><b>La surface</b>Demandez le mesurage pièce par pièce.</li><li><b>L'escalier</b>Largeur et hauteur des marches, passage pour un lit ou une armoire.</li><li><b>Le soleil dehors</b>Dans le jardin et sur la terrasse, à midi puis en fin de journée.</li><li><b>Le stationnement</b>À 18 h un jour de semaine, puis un week-end d'été.</li></ol></section>
+<section style="padding-bottom:48px"><h2>Sources</h2><p><a style="color:var(--acc)" href="https://www.leboncoin.fr/ad/ventes_immobilieres/3297008760">Annonce sur Leboncoin</a> et sa vidéo, relevées en décembre 2026, et <a style="color:var(--acc)" href="https://cadastre.data.gouv.fr/">cadastre</a>.</p></section>
+</main>
+<main id="plans" hidden>
+<style>main{padding-top:52px}main section{max-width:1240px;margin:0 auto;padding:36px 16px 8px}main h1{font-size:clamp(32px,6vw,50px);line-height:1.05;margin:0;font-weight:650;text-wrap:balance}main h2{font-size:25px;line-height:1.15;margin:0 0 6px;font-weight:650}main h3{font-size:19px;margin:8px 0 0;font-weight:650}main p{max-width:68ch;margin:0 0 12px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:start;padding:9px 8px 9px 0;border-bottom:1px solid var(--line);vertical-align:top;font-weight:400}thead th{font-weight:650}tbody th{color:var(--mut)}
+@media(max-width:600px){table{font-size:13px}}
+.tete{background:#e9e2d8;color:#1b1b1d}.tete>div{max-width:1240px;margin:0 auto;padding:32px 16px 22px}.tete p{margin:12px 0 0;font-size:17px}.cle{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:15px}.cle span{display:flex;gap:8px;align-items:center}.cle i{width:26px;height:10px;display:block}
+.saut{display:flex;gap:6px;overflow-x:auto;padding:12px 16px;max-width:1240px;margin:0 auto;scrollbar-width:none}.saut a{flex:none;color:var(--ink);border:1px solid var(--line);border-radius:5px;min-height:44px;padding:0 13px;display:flex;align-items:center;text-decoration:none}
+figure{margin:0 auto;max-width:1240px;padding:22px 16px;display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:16px 28px;border-top:1px solid var(--line)}figcaption p{color:var(--mut)}figure .scroll{overflow-x:auto;background:#fff}figure img{display:block;width:100%;height:auto;margin:0 auto;cursor:zoom-in}figure img.z{min-width:calc(var(--z)*1.6);max-width:none!important;cursor:zoom-out}
+@media(max-width:800px){figure{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="tete"><div><h1>Plans et coupe</h1><p>Nous n'avons pas de plan de la maison. Celui-ci part du cadastre pour le contour et des photos pour les pièces visibles. Le reste est supposé. Les cotes et les surfaces sont celles de la maquette, à vérifier au mètre. La place des meubles est approchée.</p>
+<div class="cle"><span><i style="background:#1b1b1d"></i>Murs extérieurs</span><span><i style="background:#8b8f94"></i>Cloisons</span><span><i style="background:#8a3b12"></i>Escaliers, limite de 1,80 m</span></div></div></div>
+<nav class="saut" aria-label="Aller à un dessin"><a data-p="rdc" href="#plans">Rez-de-chaussée</a><a data-p="etage" href="#plans">1er étage</a><a data-p="combles" href="#plans">2e étage</a><a data-p="coupe" href="#plans">Coupe</a><a data-p="masse" href="#plans">Plan de masse</a><a data-p="surf" href="#plans">Surfaces</a></nav>
+<figure id="plan-rdc"><figcaption><h2>Rez-de-chaussée</h2><p>Salon et salle à manger à gauche, couloir et escalier à droite. La cuisine occupe le bas de l'aile et s'ouvre sur le jardin par deux côtés.</p><p>La cloison entre le salon et l'entrée est en biais : l'entrée est plus étroite côté rue. Les WC cités par l'annonce ne sont pas dessinés, car leur place est inconnue.</p><button data-v="2">Voir ce niveau en 3D</button></figcaption><div class="scroll"><img src="plans/rdc.svg" alt="Plan du rez-de-chaussée et du jardin" style="--z:620px;max-width:560px" loading="lazy"></div></figure>
+<figure id="plan-etage"><figcaption><h2>1er étage</h2><p>La chambre 1 donne sur l'avenue, la chambre 2 sur le jardin. L'aile est plus basse que l'étage : trois marches montent vers elle depuis le palier intermédiaire de l'escalier.</p><p>Le couloir et la salle de bains sont visibles sur les photos. La salle d'eau et le dressing sont supposés.</p><button data-v="3">Voir ce niveau en 3D</button></figcaption><div class="scroll"><img src="plans/etage.svg" alt="Plan du premier étage et de l'aile" style="--z:620px;max-width:560px" loading="lazy"></div></figure>
+<figure id="plan-combles"><figcaption><h2>2e étage et terrasse</h2><p>Une seule chambre sous le toit. Les pointillés épais marquent la limite de 1,80 m de hauteur : plus bas, la surface ne compte pas comme habitable.</p><p>La terrasse couvre l'aile. Un escalier métallique en colimaçon y monte depuis le jardin. L'accès intérieur, par trois marches depuis le palier intermédiaire, est supposé.</p><button data-v="4">Voir ce niveau en 3D</button></figcaption><div class="scroll"><img src="plans/combles.svg" alt="Plan du deuxième étage et de la terrasse du toit" style="--z:620px;max-width:560px" loading="lazy"></div></figure>
+<figure id="plan-coupe"><figcaption><h2>Coupe en longueur</h2><p>Rue à gauche, jardin à droite. En pointillé fin : les deux escaliers, de l'autre côté de la coupe. Les sols de l'aile sont décalés d'un demi-étage. Les hauteurs sont supposées. La cave est dessinée pour mémoire : ses dimensions sont inconnues.</p></figcaption><div class="scroll"><img src="plans/coupe.svg" alt="Coupe longitudinale de l'avenue au fond du jardin" style="--z:820px;max-width:980px" loading="lazy"></div></figure>
+<figure id="plan-masse"><figcaption><h2>Plan de masse</h2><p>Parcelle BR 59, relevée sur le cadastre : 129 m², soit environ 6 m de large et 21 m de profondeur. La longueur de l'aile est estimée d'après les photos. La façade regarde le sud, un peu vers l'est. Les voisins et l'avenue sont simplifiés.</p></figcaption><div class="scroll"><img src="plans/masse.svg" alt="Plan de masse : la maison, l'aile, le jardin, l'avenue et les voisins" style="--z:420px;max-width:480px" loading="lazy"></div></figure>
+<section id="plan-surf" style="padding-bottom:48px"><h2>Surfaces, en m²</h2><p>Surfaces au sol de la maquette, hors escaliers. L'annonce donne le total, et 34 m² pour les combles. Les autres surfaces sont à mesurer sur place.</p><table style="max-width:520px"><thead><tr><th scope="col">Pièce</th><th scope="col">Maquette</th></tr></thead><tbody><!--SURF--><tr><th scope="row">Entrée</th><td>9,5</td></tr><tr><th scope="row">Salon</th><td>16,5</td></tr><tr><th scope="row">Salle à manger</th><td>15</td></tr><tr><th scope="row">Cuisine</th><td>22,5</td></tr><tr><th scope="row">Palier du 1er</th><td>2,5</td></tr><tr><th scope="row">Chambre 1</th><td>21,5</td></tr><tr><th scope="row">Chambre 2</th><td>14</td></tr><tr><th scope="row">Couloir de l'aile</th><td>5,5</td></tr><tr><th scope="row">Salle d'eau, WC et dressing</th><td>6</td></tr><tr><th scope="row">Salle de bains</th><td>10,5</td></tr><tr><th scope="row">Palier du 2e</th><td>2,5</td></tr><tr><th scope="row">Chambre 3, combles</th><td>37</td></tr><tr><th scope="row"><b style="color:var(--ink);font-weight:650">Total de la maquette</b></th><td><b style="font-weight:650">162</b></td></tr><tr><th scope="row">dont plus de 1,80 m de hauteur</th><td>151</td></tr><tr><th scope="row">Surface annoncée</th><td>150</td></tr><tr><th scope="row">Terrasse du toit, en plus</th><td>25</td></tr><!--/SURF--></tbody></table></section></main>
+<main id="carte" hidden>
+<style>#map{max-width:1240px;margin:0 auto}#map img{display:block;width:100%;height:auto}#gm iframe{display:block;border:0;width:100%;height:min(66vh,560px)}.lien{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 26px}.lien a{color:var(--ink);border:1px solid var(--line);border-radius:5px;min-height:44px;padding:0 14px;display:flex;align-items:center;text-decoration:none}.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;margin:0 0 14px;max-width:760px}.bar i{grid-column:1/-1;height:12px;background:linear-gradient(var(--acc),var(--acc)) 0/var(--w) 100% no-repeat,var(--line);display:block}.bar b{font-weight:650}</style>
+<section style="padding-bottom:18px"><h1>39 avenue Kléber, à Dunkerque</h1><p style="margin-top:12px">Parcelle BR 59, 129 m², à Malo-les-Bains, près de la place Turenne et de la plage. La digue est à environ 260 m à vol d'oiseau.</p></section>
+<div id="map"><img src="plans/quartier.svg" width="1200" height="1000" alt="Plan du quartier : la maison, la digue de Mer, la place Turenne, les écoles et l'arrêt de bus"></div>
+<section style="padding-top:12px;padding-bottom:0"><p>Plan simplifié, © les contributeurs OpenStreetMap.</p>
+<div class="lien"><a href="https://www.openstreetmap.org/?mlat=51.04836&amp;mlon=2.39740#map=18/51.04836/2.39740">Ouvrir dans OpenStreetMap</a><a href="https://www.google.com/maps/search/?api=1&amp;query=51.04836,2.39740">Ouvrir dans Google Maps</a></div>
+<div id="gm" hidden></div></section>
+<section style="padding-top:16px"><h2>Autour de la maison</h2><p>Distances à vol d'oiseau, mesurées sur le plan. À pied, comptez un peu plus.</p>
+<div class="bar"><b>Sainte-Claire d'Assise, primaire privée</b><span>110 m</span><i style="--w:27%"></i></div><div class="bar"><b>Place Turenne et marché</b><span>220 m</span><i style="--w:54%"></i></div><div class="bar"><b>Digue de Mer</b><span>260 m</span><i style="--w:63%"></i></div><div class="bar"><b>Arrêt Poste de Secours, bus C3 et C5</b><span>280 m</span><i style="--w:68%"></i></div><div class="bar"><b>Hector Malot, maternelle publique</b><span>380 m</span><i style="--w:93%"></i></div><div class="bar"><b>École de la Mer, élémentaire publique</b><span>410 m</span><i style="--w:100%"></i></div>
+<p>Les écoles de secteur sont à demander en mairie.</p></section>
+<section style="padding-bottom:48px"><h2>Vers Gravelines : 29 km, 29 à 37 minutes</h2><p>Trajet en voiture jusqu'à la centrale, par l'A16. Calculs OpenStreetMap et IGN faits depuis la rue Bir Hakeim, à 200 m d'ici, sans bouchons : à tester un matin de semaine.</p></section>
+</main>
+<main id="prix" hidden></main>
+<script src="../js/prix.js" data-maison="kleber" defer></script>
+<script>
+{const $=i=>document.getElementById(i),V=['visite','photos','projet','plans','carte','prix'];
+const PH=JSON.parse($('phd').textContent);let k=0;const gal=$('gal');
+const IM=PH.flatMap(p=>[['photos/'+p[0]+'.jpg',p[1]+', photo'],['photos/vue-'+p[0]+'.jpg',p[1]+', maquette']]);
+gal.innerHTML=PH.map((p,i)=>`<li><div class="pair${p[3]?' po':''}">${[0,1].map(j=>`<button data-i="${2*i+j}"><img src="${IM[2*i+j][0]}" ${p[3]?'width="600" height="800"':'width="1066" height="800"'} loading="lazy" alt="${IM[2*i+j][1]}"><span>${j?'Maquette':'Photo'}</span></button>`).join('')}</div><b>${i+1}. ${p[1]}</b><p>${p[2]}</p><button class="v3d" data-v="p${i}">Voir en 3D</button></li>`).join('');
+const show=i=>{k=(i+IM.length)%IM.length;$('vi').src=IM[k][0];$('vi').alt=IM[k][1];$('vt').textContent=IM[k][1]+' ('+(k+1)+'/'+IM.length+')'};
+const va=v=>{self.vueVoulue=v;location.hash='visite';self.dispatchEvent(new Event('vue3d'))};
+gal.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v)va(b.dataset.v);else{show(+b.dataset.i);$('vis').showModal()}});
+$('vp').onclick=()=>show(k-1);$('vn').onclick=()=>show(k+1);$('vx').onclick=()=>$('vis').close();
+$('vis').addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(k+1);if(e.key==='ArrowLeft')show(k-1)});
+let mp=0;const carte=()=>{if(mp++||!/github\.io$|^localhost$|^2003\.cosmics\.fr$/.test(location.hostname))return;const f=document.createElement('iframe');f.src='https://www.google.com/maps?q=51.04836,2.39740&z=18&hl=fr&output=embed';f.title='Carte Google Maps du 39 avenue Kléber à Dunkerque';f.allowFullscreen=true;$('gm').hidden=false;$('gm').append(f)};
+let old='';const route=()=>{let h=location.hash.slice(1);if(!V.includes(h))h='visite';if(h===old)return;old=h;document.body.classList.toggle('v3',h==='visite');for(const m of V.slice(1))$(m).hidden=m!==h;document.querySelectorAll('[data-lieu]').forEach(a=>{a.href=a.getAttribute('href').split('#')[0]+'#'+h});document.querySelectorAll('#onglets a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(h==='carte')carte();scrollTo(0,0);self.dispatchEvent(new Event('vue3d'))};
+addEventListener('hashchange',route);route();
+const ici=()=>{const l=$('lieu'),a=l.querySelector('[aria-current]').getBoundingClientRect(),r=l.getBoundingClientRect();l.scrollLeft+=a.left+a.width/2-r.left-r.width/2};ici();addEventListener('resize',ici);document.fonts?.ready.then(ici);
+document.querySelector('.saut').addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();$('plan-'+a.dataset.p).scrollIntoView()}});
+$('plans').addEventListener('click',e=>{const g=e.target.closest('figure img');if(g){const r=g.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height,w=g.parentNode;g.classList.toggle('z');const n=g.getBoundingClientRect();w.scrollLeft=fx*n.width-w.clientWidth/2;scrollBy(0,n.top+fy*n.height-e.clientY);return}const b=e.target.closest('[data-v]');if(b)va('o'+b.dataset.v)})}
+</script>
+<script type="module">
+const $=i=>document.getElementById(i),fail=t=>{$('wt').textContent=t};
+let T;try{T=await import('../js/three.module.min.js')}catch(e){fail("La bibliothèque 3D n'a pas pu se charger. Rechargez la page.");throw e}
+const P=Math.PI;let R,cv=$('c');
+for(const o of [{antialias:true},{antialias:false}])if(!R)try{R=new T.WebGLRenderer({canvas:cv,...o})}catch(e){const n=cv.cloneNode();cv.replaceWith(n);cv=n}
+if(!R){const{SoftRenderer}=await import('../js/soft3d.js');R=new SoftRenderer(T,cv);$('allege').hidden=false}
+R.toneMapping=T.AgXToneMapping;R.setPixelRatio(Math.min(devicePixelRatio,2));
+const sc=new T.Scene();sc.background=new T.Color('#c3d3e2');const cam=new T.PerspectiveCamera(50,1,.05,150);
+let D,G,pick;const ld=new T.TextureLoader(),tx={};
+// la terrasse (toit de l'aile, mobilier) quitte les groupes R9 et T pour RT : il reste visible quand on ôte le toit de la maison
+const terrasse=p=>{if(p.g!=='R9'&&p.g!=='T')return[p];const S=[0,1].map(()=>({...p,p:[],u:[],...(p.l?{v:[]}:{})}));S[1].g='RT';
+  for(let i=0,t=0;i<p.p.length;i+=9,t+=6){const q=p.p.slice(i,i+9),y=(q[2]+q[5]+q[8])/-3,z=Math.min(q[1],q[4],q[7]),k=+(p.g==='T'?y>9050&&y<19000&&z>5500&&Math.min(q[0],q[3],q[6])>-150:y>9250||y>9050&&z<7300);S[k].p.push(...q);S[k].u.push(...p.u.slice(t,t+6));if(p.l)S[k].v.push(...p.v.slice(t,t+6))}return S.filter(q=>q.p.length)};
+async function charge(f){const D=await(await fetch(f)).json(),G={},pick=[],names=[...new Set(D.parts.flatMap(p=>[D.mats[p.m].t,p.l]).filter(Boolean))];let nd=0;
+await Promise.all(names.map(async n=>{const t=await ld.loadAsync('tex/'+n.replace('.jpg','')+'.jpg');t.colorSpace=T.SRGBColorSpace;
+  if(/^L.$/.test(n)){t.channel=1;t.generateMipmaps=false;t.minFilter=T.LinearFilter}else{t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8}
+  tx[n]=t;if($('wb'))$('wb').style.width=100*++nd/names.length+'%'}));
+D.parts=D.parts.flatMap(terrasse);
+for(const p of D.parts){const m=D.mats[p.m],g=new T.BufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute(p.p.map(v=>v/1000),3));g.setAttribute('uv',new T.Float32BufferAttribute(p.u.map(v=>v/1000),2));
+  if(p.l)g.setAttribute('uv1',new T.Float32BufferAttribute(p.v.map(v=>v/20480),2));
+  const q={color:m.c||'#fff'};if(m.t)q.map=tx[m.t];if(p.l&&p.m!=='mitoyen'){q.lightMap=tx[p.l];q.lightMapIntensity=4*P}
+  if(p.g[0]==='G')Object.assign(q,{transparent:true,opacity:.13,side:T.DoubleSide,depthWrite:false});if(p.g[0]==='K')q.toneMapped=false;
+  const o=new T.Mesh(g,new T.MeshBasicMaterial(q));o.userData.m=p.m;(G[p.g]??=new T.Group()).add(o);if(p.g[0]!=='G')pick.push(o)}
+for(const k in G)sc.add(G[k]);return{D,G,pick}}
+try{({D,G,pick}=await charge('maison.json'))}catch(e){fail("La maquette n'a pas pu se charger. Rechargez la page.");throw e}
+const v3=(x,y,z)=>new T.Vector3(x,z,-y);let VO;
+// sol de la rue (groupe T, matières de dehors.py), caché dans la vue du rez-de-chaussée
+const RUE=new Set(['d_paves','d_macadam','d_pierre','d_blanc']);
+// vues : nom, groupes cachés, cible, distance, azimut, hauteur, exposition, niveau
+const V=[['Côté rue','K0 K1 K2 arbres',[0,2,4.2],19,16,7,1.15,0],['Côté jardin','K0 K1 K2',[0,12,2.8],27,200,42,1.15,0],['Rez-de-chaussée','R9 RT T2 C0 R1 G1 C1 R2 G2 C2 G9x N K1 K2 sol',[0,10.4,.2],28,24,58,1.05,0],['1er étage','R9 RT T2 C1 R2 G2 C2 T N K0 K2',[0,8.4,3.2],24,24,58,1.05,1],['2e étage et terrasse','R9 C2 N K0 K1 G9x sol',[0,8.4,6.3],24,24,54,1.05,2]];
+// pièces : nom, niveau, x, y, regard x, regard y, exposition, inclinaison
+const PC=[['Entrée',0,2.1,1.5,1.5,7,1.15,-.1],['Salon',0,-.1,3.95,-.6,.35,1.15,-.14],['Salle à manger',0,-.3,4.75,-.9,8.7,1.15,-.12],['Cuisine',0,1.45,9.0,1.45,17,1.15,-.1],['Jardin',0,-1.95,9.6,-1.3,20,2.2,-.06],['Fond du jardin',0,1.9,18.9,-1.8,20.4,2.2,-.1],
+['Palier du 1er',1,1.4,4.75,1.75,8,1.15,-.1],['Chambre 1',1,1.4,3.8,-1.8,1.2,1.15,-.14],['Chambre 2',1,.4,4.9,-1.5,8.6,1.15,-.14],["Couloir de l'aile",1,.78,9.25,.76,13.5,1.15,-.1],["Salle d'eau",1,1.6,12.4,2.6,13.7,1.15,-.3],['Salle de bains',1,.8,14.6,2.1,18,1.15,-.18],
+['Palier du 2e',2,1.4,4.75,1.9,8.5,1.15,-.16],['Chambre 3, combles',2,1.8,3.0,-2.6,3.6,1.15,-.12],['Terrasse du toit',2,1.9,9.7,1.2,17,1.15,-.1]];
+// étiquettes par vue : nom, précision, x, y
+const LB=/*LBS*/[[], [], [["Salon", "16,5 m²", -0.2, 3.55], ["Salle à manger", "15 m²", -0.95, 5.25], ["Entrée", "9,5 m²", 2.17, 2.4], ["Cuisine", "22,5 m²", 1.5, 13.1], ["Jardin", "43 m²", -1.45, 14.2]], [["Chambre 1", "21,5 m²", 0.75, 1.75], ["Chambre 2", "14 m²", -1.2, 5.35], ["Palier", "2,5 m²", 1.4, 5.3], ["Couloir", "5,5 m²", 0.78, 11.6], ["Salle d'eau", "6 m²", 2.08, 9.8], ["Salle de bains", "10,5 m²", 1.1, 16.3]], [["Chambre 3, combles", "37 m²", -0.75, 6.3], ["Palier", "2,5 m²", 1.85, 5.1], ["Terrasse du toit", "25 m²", 1.4, 13.1]]]/*fin LBS*/;
+// mêmes cadrages que les photos (écrits par generateur-3d/vues.py) : niveau, x, y, hauteur de l'œil, cap (0 = vers la cour, 90 = vers le sud), inclinaison, angle horizontal, format, exposition
+/*VUES*/const YN=18.12,PV=[[0,0.676,1.25,1.194,-31.842,-2.55,95.939,4/3,1.15],
+[0,1.179,11.634,1.31,13.342,-1.674,92.734,4/3,1.15],
+[1,1.805,0.776,1.234,299.972,-0.13,99.446,4/3,1.15],
+[0,-1.987,5.307,1.155,145.08,-0.162,92.837,4/3,1.15],
+[0,1.544,8.886,1.471,178.6,-2.8,85.6,4/3,1.15],
+[1,0.355,5.465,1.196,-60.98,-0.21,98.27,4/3,1.15],
+[1,0.886,10,0.45,-5.15,5.65,81.4,4/3,1.15],
+[1,1.108,4.44,1.673,43,-6.86,112,4/3,1.15,0.45],
+[1,1.595,17.339,0.757,145.561,0.581,100.157,4/3,1.15],
+[1,0.949,14.323,0.783,30.952,0.847,97.833,4/3,1.15,0.5],
+[2,1.935,7.766,-0.391,140.2,6.3,96.9,4/3,1.15],
+[2,2.425,5.258,1.251,239.09,0.02,95.67,4/3,1.15,1.85],
+[0,-1.89,9.964,1.098,19.48,-2.91,90.83,3/4,2.2],
+[0,-1.209,18.201,1.044,23.282,-4.297,97.974,4/3,2.2],
+[0,1.548,20.123,0.989,-100.411,-2.664,101.425,4/3,2.2]];/*fin VUES*/
+let mode='orbit',cur=0,lvl=0,hid=new Set,yaw=0,pit=0,az,el,dist,tg=new T.Vector3,pos={x:0,y:0},goal=null,labs=[],dirty=2,cad=null;
+const key={},inWalk=(x,y,l=lvl)=>{if(VO?.bloque(x,y,l))return false;let c=false;for(const r of D.walk[l])for(let i=0,j=r.length-1;i<r.length;j=i++){const[a,b]=r[i],[d,e]=r[j];if((b>y)!==(e>y)&&x<(d-a)*(y-b)/(e-b)+a)c=!c}return c};
+const show=h=>{hid=new Set(h.split(' '));for(const k in G)G[k].visible=!hid.has(k);for(const o of G.T?.children||[])if(RUE.has(o.userData.m))o.visible=!hid.has('sol');for(const o of G.N?.children||[])if(o.userData.m==='d_feuillage'||o.userData.m==='d_tronc')o.visible=!hid.has('arbres');if(VO?.v)VO.v.g.visible=VO.on&&!hid.has('N')};
+const press=()=>{for(const[n,o]of[['vues','orbit'],['pieces','walk']])[...$(n).children].forEach((b,i)=>{const y=mode===o&&i===cur;b.setAttribute('aria-pressed',y);if(y){const n=b.parentNode;n.scrollLeft=b.offsetLeft-n.clientWidth/2+b.offsetWidth/2}})};
+function vue(i){mode='orbit';cur=i;cad=null;const v=V[i];show(v[1]);tg.copy(v3(...v[2]));fit=Math.max(1,.95/cam.aspect);dist=v[3]*fit;az=v[4]*P/180;el=v[5]*P/180;R.toneMappingExposure=v[6];lvl=v[7];
+  $('mv').hidden=true;$('tip').textContent=i>1?'Touchez le sol pour entrer dans la pièce.':i?'Glissez pour tourner. Arrière modelé d\'après les photos du jardin.':'Glissez pour tourner. Façade modelée d\'après la vidéo de l\'annonce, arbres de l\'avenue masqués.';
+  $('lb').innerHTML='';labs=LB[i].map(l=>{const b=document.createElement('b'),s=document.createElement('span');b.textContent=l[0];s.textContent=l[1];b.append(s);$('lb').append(b);return[b,v3(l[2],l[3],sol(l[2],l[3],lvl)+.1)]});press();dirty=2}
+let fit=1;
+function piece(i,at){const p=PC[i];mode='walk';cur=i;cad=null;lvl=p?p[1]:lvl;show('K0 K1 K2'+(lvl<2?' G9x':''));labs=[];$('lb').innerHTML='';goal=null;
+  if(p){const n=inWalk(p[2],p[3])?[p[2],p[3]]:near(p[2],p[3],1.2)||[p[2],p[3]];pos={x:n[0],y:n[1]};yaw=Math.atan2(p[4]-p[2],p[5]-p[3])}else pos=at;pit=p?.[7]??-.06;$('mv').hidden=false;$('tip').textContent='Glissez pour regarder, touchez le sol pour avancer.';press();dirty=2}
+// cadrage d'une photo de l'annonce ; le premier pas rend la main à la marche
+function photo(i){const p=PV[i];if(!p)return;piece(-1,{x:p[1],y:p[2]});cad=p;lvl=p[0];show('K0 K1 K2'+(lvl<2?' G9x':''));yaw=p[4]*P/180;pit=p[5]*P/180;R.toneMappingExposure=p[8];$('tip').textContent='Même cadrage que la photo '+(i+1)+'. Glissez pour regarder, touchez le sol pour avancer.'}
+const libre=()=>{if(!cad)return;cad=null;if(!inWalk(pos.x,pos.y)){const n=near(pos.x,pos.y,2.5);if(n)pos={x:n[0],y:n[1]}}};
+PC.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v[0];b.onclick=()=>piece(i);$('pieces').append(b)});
+V.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v[0];b.onclick=()=>vue(i);$('vues').append(b)});
+const HB=()=>$('bar').offsetHeight;let vh=1,vw=1;const on=()=>document.body.classList.contains('v3');
+function size(){if(!on())return;const b=document.querySelector('footer').offsetHeight;vw=innerWidth;vh=Math.max(120,innerHeight-b-HB());R.setSize(vw,vh);cam.aspect=vw/vh;$('mv').style.bottom=b+12+'px';const n=Math.max(1,.95/cam.aspect);if(mode==='orbit'&&dist)dist*=n/fit;fit=n;dirty=2}
+addEventListener('resize',size);
+const pt=new Map;let moved=0,pinch=0;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.clientX,e.clientY]);if(pt.size===1)moved=0;else moved=99;pinch=0});
+cv.addEventListener('pointermove',e=>{const a=pt.get(e.pointerId);if(!a)return;const dx=e.clientX-a[0],dy=e.clientY-a[1];pt.set(e.pointerId,[e.clientX,e.clientY]);moved+=Math.abs(dx)+Math.abs(dy);
+  if(pt.size===2){const[p,q]=[...pt.values()],d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(mode==='orbit'){if(pinch)zoom(pinch/d);pan(dx/2,dy/2)}pinch=d}
+  else if(mode==='orbit'){if(e.buttons===2||e.shiftKey)pan(dx,dy);else{az-=dx*.006;el=Math.min(1.5,Math.max(.04,el+dy*.005))}}
+  else{yaw-=dx*.0045;pit=Math.min(1.2,Math.max(-1.2,pit+dy*.0045))}dirty=2});
+const up=e=>{if(pt.delete(e.pointerId)&&e.type==='pointerup'&&moved<9&&!pt.size)tap(e);pinch=0};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('contextmenu',e=>e.preventDefault());
+const zoom=k=>{dist=Math.min(75,Math.max(4,dist*k));dirty=2};
+function pan(dx,dy){const k=dist*.0011,r=new T.Vector3().setFromMatrixColumn(cam.matrix,0),u=new T.Vector3().setFromMatrixColumn(cam.matrix,1);tg.addScaledVector(r,-dx*k).addScaledVector(u,dy*k)}
+cv.addEventListener('wheel',e=>{e.preventDefault();if(mode==='orbit')zoom(Math.exp(e.deltaY*.001))},{passive:false});
+// hauteur du sol et changement de niveau dans l'escalier : écrits par generateur-3d/vues.py d'après sol_js() d'enveloppe.py
+/*SOL*/
+const rampe=(v,a,b,p,q)=>p+(q-p)*Math.min(1,Math.max(0,(v-a)/(b-a)));
+const sol=(x,y,l)=>{const h=x>1.85;if(!l){if(y<.05)return rampe(y,-.8,.05,-0.7,0);if(y>9&&(x<.13||y>18.12))return x>.13?rampe(y,18,18.35,0,-0.15):-0.15;return h&&y>4.75&&y<7.95?rampe(y,4.78,7.6,0,2.326):0}const[z1,zr,yb,zh,ya]=l<2?[3.4,2.326,6.45,2.86,4.75]:[6.7,5.137,5.76,5.66,5.75];if(h&&y>ya&&y<7.6)return rampe(y,4.78,7.6,3.4,5.137);if(x>0.9&&x<2.8&&y>yb-.02&&y<=8.85)return y>8&&x<=1.9?rampe(y,8.05,8.62,zr,zh):rampe(y,yb,7.68,z1,zr);if(y>8.85&&x>.1)return l<2?2.86:5.6;return z1};
+const etage=(x,y0,y1,l)=>x>1.85&&(y0<7.6)!==(y1<7.6)?Math.min(2,Math.max(0,l+(y1<7.6?-1:1))):l;
+/*fin SOL*/
+const cour=(x,y)=>lvl===0&&y>9&&(x<.13||y>YN);let yeux=0;
+const rc=new T.Raycaster;
+function tap(e){rc.setFromCamera(new T.Vector2(e.clientX/vw*2-1,1-(e.clientY-HB())/vh*2),cam);
+  const h=rc.intersectObjects(pick.filter(o=>o.visible&&o.parent.visible))[0];if(!h)return;let x=h.point.x,y=-h.point.z;const low=Math.abs(h.point.y-sol(x,y,lvl))<.2;
+  if(mode==='orbit'){if(!cur||!low)return;if(!inWalk(x,y)){const n=near(x,y,.8);if(!n)return;[x,y]=n}yaw=az;piece(-1,{x,y});return}
+  if(low){if(!inWalk(x,y)){const n=near(x,y,.7);if(n)[x,y]=n}libre();goal=[x,y]}dirty=2}
+function near(x,y,m){for(let r=.1;r<=m;r+=.1)for(let a=0;a<16;a++){const p=x+r*Math.cos(a*P/8),q=y+r*Math.sin(a*P/8);if(inWalk(p,q))return[p,q]}}
+const voir=()=>show('K0 K1 K2'+(lvl<2?' G9x':'')),va=(x,y)=>{const l=etage(x,pos.y,y,lvl);if(!inWalk(x,y,l))return false;pos.x=x;pos.y=y;if(l!==lvl){lvl=l;voir()}return true};
+function go(dx,dy){return va(pos.x+dx,pos.y+dy)||Math.abs(dx)>.002&&va(pos.x+dx,pos.y)||Math.abs(dy)>.002&&va(pos.x,pos.y+dy)}
+const K={ArrowUp:'f',KeyW:'f',ArrowDown:'b',KeyS:'b',ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r'};
+addEventListener('keydown',e=>{const k=on()&&K[e.code];if(k&&!(document.activeElement?.tagName==='BUTTON'&&'lr'.includes(k)&&mode!=='walk')){key[k]=1;goal=null;e.preventDefault()}});addEventListener('keyup',e=>{delete key[K[e.code]]});addEventListener('blur',()=>{for(const k in key)delete key[k]});
+for(const[i,k]of[['fw','f'],['bk','b']]){const b=$(i);b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);key[k]=1;goal=null};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>{delete key[k]};b.oncontextmenu=e=>e.preventDefault()}
+R.localClippingEnabled=true;let cl=false;const cp=[new T.Plane,new T.Plane(new T.Vector3(0,-1,0),0)];
+let last=0;const f=new T.Vector3;
+function step(dt){const mv=(key.f||0)-(key.b||0),rt=(key.r||0)-(key.l||0);
+  if(mode==='orbit'){if(rt||mv){az+=rt*dt*1.2;el=Math.min(1.5,Math.max(.04,el+mv*dt));dirty=2}
+    cam.fov=42;cam.position.set(tg.x+dist*Math.cos(el)*Math.sin(az),tg.y+dist*Math.sin(el),tg.z+dist*Math.cos(el)*Math.cos(az));cam.lookAt(tg)}
+  else{if(rt){yaw+=rt*dt*1.6;dirty=2}
+    if(mv){libre();const s=mv*dt*2;for(let i=0;i<4;i++)go(Math.sin(yaw)*s/4,Math.cos(yaw)*s/4);dirty=2}
+    else if(goal){const dx=goal[0]-pos.x,dy=goal[1]-pos.y,d=Math.hypot(dx,dy),s=Math.min(d,dt*2.6);if(d<.03)goal=null;else{let ok;for(let i=0;i<4;i++)ok=go(dx/d*s/4,dy/d*s/4);if(!ok)goal=null}dirty=2}
+    const out=lvl===0&&(pos.y<0||cour(pos.x,pos.y))||lvl===2&&pos.y>9;R.toneMappingExposure+=((cad?cad[8]:out?(pos.y<0||lvl?1.15:2.2):PC[cur]?.[6]&&PC[cur][6]<2?PC[cur][6]:1.15)-R.toneMappingExposure)*Math.min(1,dt*5);
+    cam.fov=2*Math.atan(Math.tan(P*.21)/Math.min(1.6,Math.max(.72,cam.aspect)))*180/P;cam.fov=Math.min(82,cam.fov);
+    if(cad){const h=Math.tan(cad[6]*P/360);cam.fov=360/P*Math.atan(Math.max(h/cad[7],h/cam.aspect));if(cam.aspect<cad[7])cam.fov=Math.min(95,cam.fov)}
+    const but=cad?D.lvl[lvl]+cad[3]:sol(pos.x,pos.y,lvl)+1.6;if(cad||Math.abs(but-yeux)>1||Math.abs(but-yeux)<.004)yeux=but;else{yeux+=(but-yeux)*Math.min(1,dt*7);dirty=2}const y=yeux;cam.position.set(pos.x,y,-pos.y);f.set(pos.x+Math.sin(yaw)*Math.cos(pit),y+Math.sin(pit),-pos.y-Math.cos(yaw)*Math.cos(pit));cam.lookAt(f)}
+  // photos 08, 10 et 12 : ce qui cache la vue (cloison, vantail) est coupé, sauf le sol, tant que le regard reste dans l'axe
+  const c=cad?.[9]&&Math.abs(yaw-cad[4]*P/180)<.25?cad[9]:0;if(R.lut)cam.near=c||.05;else{if(c){cp[0].normal.set(Math.sin(yaw)*Math.cos(pit),Math.sin(pit),-Math.cos(yaw)*Math.cos(pit));cp[0].constant=-cp[0].normal.dot(cam.position)-c;cp[1].constant=sol(pos.x,pos.y,lvl)+.03}if(!!c!==cl){cl=!!c;sc.traverse(o=>{if(o.isMesh)for(const m of[].concat(o.material)){m.clippingPlanes=cl?cp:null;m.clipIntersection=true;m.needsUpdate=true}})}}cam.updateProjectionMatrix();cam.updateMatrixWorld()}
+let fin=0;function draw(net){if(R.lut){R.fast=!net;clearTimeout(fin);if(!net)fin=setTimeout(()=>draw(1),160)}R.render(sc,cam);const w=vw,h=vh;for(const[b,p]of labs){f.copy(p).project(cam);b.style.transform=`translate(${(f.x+1)/2*w}px,${(1-f.y)/2*h}px) translate(-50%,-50%)`}}
+function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(on()){step(dt);if(dirty>0){draw();dirty=R.lut?0:dirty-1}}if(!stop)requestAnimationFrame(loop)}
+try{const{voiture}=await import('../js/voiture.js');VO=voiture({T,R,sc,places:[{pose:[.65,-5.7,-.83,-Math.PI/2]}],genre:'rue',force:1.6,version:()=>0,redessine:v=>{if(v&&mode==='orbit'){const a=[az,el,dist,tg.clone()];vue(cur);[az,el,dist]=a;tg.copy(a[3])}dirty=2},aller:()=>vue(0)});VO.lier(()=>G)}catch(e){console.error(e)}
+let stop=false;const revoir=()=>{if(!on())return;size();const w=self.vueVoulue;self.vueVoulue=null;if(w)({o:vue,p:photo})[w[0]](+w.slice(1));dirty=2};size();vue(0);addEventListener('vue3d',revoir);revoir();if(VO&&new URLSearchParams(location.search).has('b10'))await VO.met(true,true);$('wait').remove();requestAnimationFrame(loop);
+self.__t={get VO(){return VO},vue,piece,photo,PC,PV,V,T,cam,pas:step,G,cadre(w,h){stop=true;vw=w;vh=h;R.setPixelRatio(1);R.setSize(w,h);cam.aspect=w/h;for(let i=0;i<30;i++)step(.05);draw(1);return cv.toDataURL('image/jpeg',.88)},shot(){stop=true;for(let i=0;i<30;i++)step(.05);draw(1)},lent:()=>draw(),inWalk,go,pos:()=>pos};
+</script></body></html>
