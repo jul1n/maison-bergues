@@ -1,6 +1,6 @@
 # Maisons de Bergues, Gravelines, Wormhout et Dunkerque (deux maisons)
 
-Le sélecteur en haut de page passe d'une maison à l'autre en gardant le même onglet. Bergues est à la racine, Gravelines dans `gravelines/`, Wormhout dans `wormhout/`, Dunkerque dans `dunkerque/` (45 rue Bir Hakeim) et `poilus/` (111 rue des Poilus). La voiture a sa page dans `b10/`.
+Le sélecteur en haut de page passe d'une maison à l'autre en gardant le même onglet. Bergues est à la racine, Gravelines dans `gravelines/`, Wormhout dans `wormhout/`, Dunkerque dans `dunkerque/` (45 rue Bir Hakeim), `poilus/` (111 rue des Poilus) et `kleber/` (39 avenue Kléber). La voiture a sa page dans `b10/`.
 
 Le site est publié sur https://2003.cosmics.fr/maquettes/ ; l'ancienne adresse GitHub Pages y renvoie, vers la même page et le même onglet. Il est relié à la liste des maisons en vente (bouton ☰).
 
@@ -46,6 +46,14 @@ Même structure dans `wormhout/`, avec deux modèles (`maison.json` actuel, `pro
 - Sûr : parcelle BR 283 et contour (cadastre), façade (modelée d'après une vue de la rue), pièces visibles sur les photos.
 - Supposé : cloisons du haut, plusieurs portes, hauteurs, pentes du toit, intérieur des toilettes. La cave n'est pas modélisée.
 - Surface, énergie et prix : annonce Efficity du 24 décembre 2026. Distances à vol d'oiseau, mesurées sur le plan. Carte : © les contributeurs OpenStreetMap (ODbL).
+
+## Avenue Kléber
+
+39 avenue Kléber, Dunkerque. Même structure dans `kleber/`, avec un seul modèle : `maison.json`. `photos/01.jpg` à `15.jpg` : photos de l'annonce ; `vue-01.jpg` à `vue-15.jpg` : mêmes vues dans la maquette, au même cadrage. `plans/` : trois niveaux, coupe, plan de masse et quartier.
+
+- Sûr : adresse, parcelle BR 59 et son contour (cadastre), pièces visibles sur les photos.
+- Supposé : longueur de l'aile (estimée d'après les photos), accès intérieur à la terrasse, sens de l'escalier extérieur, cloisons entre le dressing et la douche, pentes du toit. Les toilettes du rez-de-chaussée et la cave ne sont pas modélisées.
+- Surface, énergie et prix : annonce Inovimo de décembre 2026. Distances à vol d'oiseau. Carte : © les contributeurs OpenStreetMap (ODbL).
 
 ## Leapmotor B10
 
