@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1105 890" font-family="Arial,sans-serif" text-anchor="middle" fill="#204340" font-size="24">
+<rect width="1105" height="890" fill="#fcfcf8"/>
+<path d="M25 90H1080V800H25Z" fill="#ede5d7"/>
+<path d="M25 170H474V112H708V170H1080V720H25Z" fill="#e2ede6"/>
+<path d="M730 170H1080V720H730Z" fill="#dbe8ec"/>
+<path d="M25 170H474V112H708V170H1080M25 720H1080" stroke="#ad714b" stroke-width="4" fill="none" stroke-dasharray="11 8"/>
+<path d="M25 90H1080V800H25Z M725 90V410M725 490V800M485 800V646M485 576V552H434V704H25" stroke="#304842" fill="none" stroke-width="10"/>
+<path d="M730 252H812V335H730ZM1038 683H1080V800H1038ZM25 140H120V420H25Z" fill="#66746d"/>
+<path d="M474 85H708V110H474ZM810 700H882V775H810Z" fill="#fff" stroke="#4688a3" stroke-width="6"/>
+<path d="M552 85v25m78-25v25M810 700l72 75" stroke="#4688a3" stroke-width="4"/>
+<path d="M730 410h80a80 80 0 0 1-80 80M480 576h-65a65 65 0 0 0 65 65" stroke="#78827a" stroke-width="3" fill="none"/>
+<g font-size="22"><text x="590" y="52">Rue · Lucarne</text><text x="492" y="850">Jardin · largeur extérieure estimée 11,05 m</text>
+<text x="850" y="675">Fenêtre de toit</text><text x="235" y="759">Réserve supposée</text>
+<text x="74" y="282" fill="white" transform="rotate(-90 74 282)">Trémie</text></g>
+<g font-weight="bold"><text x="390" y="340">Atelier et bureau</text><text x="913" y="369">Jeux et cinéma</text></g>
+<text x="390" y="386">45,7 m² avec réserve</text><text x="390" y="423">36,3 m² à ≥ 1,80 m</text>
+<text x="925" y="415">23,7 m² au sol</text><text x="925" y="454">18,4 m² à ≥ 1,80 m</text>
+<path d="M130 140V420" stroke="#939cad" stroke-width="7"/><path d="M356 100V194M356 510V690" stroke="#7d5842" stroke-width="12"/>
+</svg>
